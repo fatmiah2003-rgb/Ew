@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة التربية الفنية - الصف الثالث الابتدائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5FC;--card:#FFFFFF;--ink:#1D2647;--muted:#56608A;--line:#1D2647;--shadow:#1D2647;
+  --btn:#1D2647;--btnt:#FFFFFF;--accent:#FFD166;
+  --good:#17894F;--goodt:#DCF5E6;--bad:#C93B34;--badt:#FFE2DF;--soft:#E9EDFA;
+  --u1:#F28C28;--u1t:#FFEBD2;--u2:#0B8A7B;--u2t:#D6F5F0;--u3:#D6336C;--u3t:#FFE0EC;--u4:#4C5FD5;--u4t:#E2E6FF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11162A;--card:#1C2340;--ink:#EEF1FF;--muted:#A9B2D8;--line:#7F8BC6;--shadow:#050813;
+    --btn:#FFD166;--btnt:#1D2647;--accent:#FFD166;
+    --good:#4CD08A;--goodt:#153A2A;--bad:#FF8A82;--badt:#43201F;--soft:#262F55;
+    --u1t:#3B2913;--u2t:#12352F;--u3t:#3E1B2B;--u4t:#232B5E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11162A;--card:#1C2340;--ink:#EEF1FF;--muted:#A9B2D8;--line:#7F8BC6;--shadow:#050813;
+  --btn:#FFD166;--btnt:#1D2647;--accent:#FFD166;
+  --good:#4CD08A;--goodt:#153A2A;--bad:#FF8A82;--badt:#43201F;--soft:#262F55;
+  --u1t:#3B2913;--u2t:#12352F;--u3t:#3E1B2B;--u4t:#232B5E;
+}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.8;padding-bottom:110px;-webkit-text-size-adjust:100%}
+h1,h2,h3,.disp{font-family:"Baloo Bhaijaan 2","Tajawal",system-ui,Tahoma,sans-serif;font-weight:800;line-height:1.35;margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--u4);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--btnt);border:2.5px solid var(--line);border-radius:999px;padding:10px 22px;font-weight:700;box-shadow:0 4px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.sm{padding:6px 14px;font-size:15px;box-shadow:0 3px 0 var(--shadow)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{display:inline-block;border-radius:12px;padding:2px 12px;font-size:15px;font-weight:700;border:2px solid var(--line);background:var(--soft)}
+.muted{color:var(--muted)}
+.bar{height:16px;border-radius:999px;border:2.5px solid var(--line);background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--u2);border-radius:999px 0 0 999px}
+.bar.thin{height:12px;border-width:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;padding:16px}
+.cover{width:132px;border:2.5px solid var(--line);border-radius:10px;background:#fff;box-shadow:-5px 5px 0 var(--fav,var(--u1))}
+.cover img{display:block;width:100%;border-radius:7px}
+.hero h1{font-size:clamp(28px,5vw,42px)}
+.hero .sub{margin:2px 0 12px;color:var(--muted);font-size:16px}
+.hero .row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.hero .row .bar{flex:1}
+.hero .pct{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:22px;min-width:52px}
+
+/* units */
+.units{display:grid;gap:18px;grid-template-columns:1fr;margin-top:22px}
+@media(min-width:720px){.units{grid-template-columns:1fr 1fr}}
+.unit{overflow:hidden}
+.unit .uh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:2.5px solid var(--line)}
+.unit .uh .em{font-size:34px;line-height:1}
+.unit .uh h2{font-size:24px}
+.unit .uh small{display:block;color:var(--ink);opacity:.75;font-size:14px;line-height:1.4}
+.u1 .uh{background:var(--u1t)}.u2 .uh{background:var(--u2t)}.u3 .uh{background:var(--u3t)}.u4 .uh{background:var(--u4t)}
+.u1{--uc:var(--u1)}.u2{--uc:var(--u2)}.u3{--uc:var(--u3)}.u4{--uc:var(--u4)}
+.unit .ub{padding:6px 10px 12px}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;border-radius:14px;padding:10px 8px;font-size:17px}
+.lrow:hover{background:var(--soft)}
+.lrow .n{flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line);background:var(--uc);color:#fff;display:grid;place-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:15px}
+.u1 .lrow .n{color:#1D2647}
+.lrow .t{flex:1;font-weight:700;line-height:1.4}
+.lrow .t small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.st-done{background:var(--goodt);color:var(--good)}
+.st-go{background:var(--u1t);color:var(--ink)}
+.stat{font-size:13px}
+
+/* lesson */
+.crumb{display:flex;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.lhead{padding:16px 18px;margin-bottom:16px;border-inline-start:14px solid var(--uc)}
+.lhead h1{font-size:clamp(24px,4.6vw,34px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--card);border:2.5px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+.tab[aria-selected="true"]{background:var(--uc);color:#fff;box-shadow:0 3px 0 var(--shadow)}
+.u1 .tab[aria-selected="true"]{color:#1D2647}
+.panel{padding:18px}
+.panel h3{font-size:22px;margin:0 0 8px}
+.panel section+section{margin-top:22px}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.goals li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:14px;background:var(--soft)}
+.goals li::before{content:"⭐";flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip{background:var(--card)}
+.term{border:2px dashed var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.term b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:20px;color:var(--ink)}
+.seg{display:inline-flex;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.seg button{border:0;background:var(--card);padding:6px 18px;font-weight:700;font-size:16px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnt)}
+.read{max-width:64ch;font-size:20px;line-height:2.05}
+.read.book{font-size:18px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{padding:12px 14px;border-radius:16px;background:var(--soft);border:2px solid var(--line)}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--soft);margin-bottom:8px;cursor:pointer}
+.todo input{width:22px;height:22px;margin-top:6px;accent-color:var(--u2)}
+.done-btn{margin-top:14px}
+.q{border:2.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;background:var(--card)}
+.q .qt{font-weight:700;margin:0 0 10px}
+.q .qn{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:var(--accent);color:#1D2647;border:2px solid var(--line);font-size:15px;margin-inline-end:8px;font-family:"Baloo Bhaijaan 2",sans-serif}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:18px}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);border:2px solid var(--line);font-size:15px}
+.opt.sel{background:var(--u4t);border-color:var(--u4)}
+.opt.ok{background:var(--goodt);border-color:var(--good)}
+.opt.no{background:var(--badt);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb{margin-top:10px;padding:8px 12px;border-radius:12px;font-weight:700}
+.fb.ok{background:var(--goodt);color:var(--good)}
+.fb.no{background:var(--badt);color:var(--bad)}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mrow{display:grid;grid-template-columns:1fr;gap:6px;padding:8px 0;border-top:2px dashed var(--soft)}
+@media(min-width:640px){.mrow{grid-template-columns:1fr 1.4fr;align-items:center}}
+select,textarea{width:100%;background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:8px 10px}
+textarea{min-height:90px;resize:vertical}
+.model{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--u2t);border:2px solid var(--u2)}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rate .opt{padding:6px 12px;font-size:16px}
+
+/* results */
+.result{text-align:center;padding:22px 16px;margin-bottom:18px}
+.score{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:56px;font-weight:800;line-height:1.1}
+.stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.bad-note{color:var(--muted);font-size:15px}
+
+/* dashboard & hub */
+.grid2{display:grid;gap:16px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.blk{padding:16px}
+.blk h2{font-size:24px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:right;padding:8px 6px;border-bottom:2px solid var(--soft);vertical-align:middle}
+th{font-size:14px;color:var(--muted);font-weight:500}
+.tblwrap{overflow-x:auto}
+.tagrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:2px dashed var(--soft);flex-wrap:wrap}
+.tagrow span.g{background:var(--goodt);color:var(--good)}
+.empty{padding:14px;border:2.5px dashed var(--line);border-radius:16px;color:var(--muted)}
+.hubrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:2px solid var(--soft);flex-wrap:wrap}
+.hubrow .t{flex:1;min-width:180px;font-weight:700;line-height:1.45}
+.sec-title{margin:26px 0 10px;font-size:24px}
+
+/* nav */
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2.5px solid var(--line)}
+.nav button{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:2.5px solid transparent;border-radius:16px;padding:2px 8px;font-weight:700;font-size:15px;line-height:1.5}
+.nav button span{font-size:22px;line-height:1.2}
+.nav button[aria-current="page"]{background:var(--accent);color:#1D2647;border-color:var(--line)}
+
+/* tutor */
+.fab{position:fixed;inset-inline-start:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;width:74px;height:74px;border-radius:50%;border:2.5px solid var(--line);background:var(--accent);box-shadow:0 5px 0 var(--shadow);padding:4px;display:grid;place-items:center}
+.fab svg{width:58px;height:58px}
+.fab .tag{position:absolute;top:-10px;inset-inline-start:52px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:0 8px;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.6}
+.tut{position:fixed;z-index:40;inset-inline:0;bottom:0;height:min(82vh,680px);display:none;flex-direction:column;background:var(--card);border:2.5px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -6px 0 var(--shadow)}
+.tut.open{display:flex}
+@media(min-width:720px){.tut{inset-inline-start:20px;inset-inline-end:auto;bottom:20px;width:410px;height:min(640px,calc(100vh - 40px));border-radius:24px;box-shadow:0 6px 0 var(--shadow)}}
+.tut header{display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px);border-bottom:2.5px solid var(--line);background:var(--accent);color:#1D2647;border-radius:21px 21px 0 0}
+.tut header svg{width:44px;height:44px;flex:none}
+.tut header h2{font-size:20px;flex:1;line-height:1.3}
+.tut header h2 small{display:block;font-family:"Tajawal",sans-serif;font-weight:500;font-size:13px}
+.tut header button{background:#fff;border:2.5px solid #1D2647;border-radius:50%;width:38px;height:38px;color:#1D2647;font-weight:800}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:8px 12px;border-radius:16px;border:2px solid var(--line);white-space:pre-wrap;font-size:17px;line-height:1.75;overflow-wrap:anywhere}
+.m.a{align-self:flex-start;background:var(--u4t);border-end-start-radius:4px}
+.m.u{align-self:flex-end;background:var(--soft);border-end-end-radius:4px}
+.m.s{align-self:center;background:var(--badt);font-size:15px;text-align:center}
+.tchips{display:flex;gap:6px;padding:0 12px 6px;overflow-x:auto;scrollbar-width:none}
+.tchips button{flex:none;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700}
+.tform{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:2.5px solid var(--line)}
+.tform input{flex:1;min-width:0;background:var(--card);border:2.5px solid var(--line);border-radius:999px;padding:6px 14px}
+.tnote{padding:4px 14px;font-size:13px;color:var(--muted);text-align:center}
+.toast{position:fixed;inset-inline:0;bottom:130px;margin:auto;width:max-content;max-width:90%;background:var(--btn);color:var(--btnt);padding:8px 18px;border-radius:999px;font-weight:700;z-index:60}
+
+/* teacher */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat-box{padding:10px 14px;border:2.5px solid var(--line);border-radius:18px;background:var(--card)}
+.stat-box b{display:block;font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-size:30px;line-height:1.3}
+.stat-box span{font-size:14px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.filters select{width:auto;padding:4px 10px}
+.fchip{border:2.5px solid var(--line);border-radius:999px;background:var(--card);padding:0 14px;font-weight:700;font-size:15px}
+.fchip[aria-pressed="true"]{background:var(--btn);color:var(--btnt)}
+.stt-support{background:var(--badt);color:var(--bad)}
+.stt-star{background:var(--goodt);color:var(--good)}
+.stt-new{background:var(--soft);color:var(--muted)}
+.mini{display:flex;align-items:center;gap:8px;min-width:120px}
+.mini .bar{flex:1}
+.aibox{margin-top:12px;padding:12px 14px;border:2.5px dashed var(--line);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 52px;gap:8px;align-items:center;padding:3px 0;font-size:15px;line-height:1.4}
+.lbar .bar{height:12px;border-width:2px}
+.lbar .bar i{background:var(--uc)}
+
+/* welcome */
+.wel{max-width:760px;margin:0 auto}
+.wbanner{position:relative;overflow:hidden;border:2.5px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--shadow);padding:30px 20px 28px;text-align:center;color:#1D2647;background:linear-gradient(135deg,#FFD166 0%,#FF9EC4 38%,#A9C7FF 72%,#9FEBC8 100%)}
+.wbanner h1{font-size:clamp(26px,6vw,38px);line-height:1.5}
+.wbanner p{margin:4px 0 0;font-weight:700}
+.wbanner .school{display:inline-block;margin-top:12px;background:#fff;border:2.5px solid #1D2647;border-radius:999px;padding:0 16px;font-weight:700;font-size:16px}
+.deco{position:absolute;font-size:30px;animation:bob 3.2s ease-in-out infinite;pointer-events:none;user-select:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.wform{margin-top:20px;padding:18px}
+.wform .lb{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-weight:800;font-size:21px;margin:16px 0 6px}
+.wform input[type=text]{width:100%;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px 14px;font-size:22px}
+.wform select{font-size:20px;border-width:3px;border-radius:16px}
+.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px}
+@media(min-width:560px){.avs{grid-template-columns:repeat(8,1fr)}}
+.avb{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);font-size:34px;display:grid;place-items:center;padding:0;background:var(--avbg);transition:transform .12s}
+.avb[aria-pressed="true"]{transform:scale(1.12);box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--fav,#FF7EB6)}
+.favs{display:flex;gap:14px;flex-wrap:wrap;padding:6px}
+.fvb{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);color:#1D2647;font-weight:800;font-size:22px;padding:0;display:grid;place-items:center}
+.fvb[aria-pressed="true"]{transform:scale(1.15);box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--line)}
+.btn.go{width:100%;margin-top:22px;font-size:24px;padding:12px 20px;background:linear-gradient(90deg,#FFD166,#FF9EC4,#A9C7FF);color:#1D2647}
+.chipx{display:inline-block;background:var(--soft);border:2.5px solid var(--line);border-radius:14px;padding:2px 14px;font-weight:700}
+.greet{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.greet .av{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-size:28px;background:var(--fav,var(--accent))}
+.greet b{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-size:22px;line-height:1.3}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:520px){.hero{grid-template-columns:96px 1fr}.cover{width:96px}body{font-size:17px}.read{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<nav class="nav" aria-label="التنقل الرئيسي">
+  <button data-a="home" id="n-home"><span>🏠</span>الدروس</button>
+  <button data-a="hub" id="n-hub"><span>📝</span>الاختبارات</button>
+  <button data-a="dash" id="n-dash"><span>📊</span>لوحتي</button>
+  <button data-a="teacher" id="n-teacher" hidden><span>👩‍🏫</span>المعلمة</button>
+</nav>
+
+<button class="fab" data-a="tutor" aria-label="افتح المعلمة الذكية" id="fab">
+  <span class="tag">اسألني!</span>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bot"/></svg>
+</button>
+
+<aside class="tut" id="tut" role="dialog" aria-label="المعلمة الذكية">
+  <header>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bot"/></svg>
+    <h2>المعلمة ريشة<small id="tsub">معلمتك في التربية الفنية</small></h2>
+    <button data-a="tclose" aria-label="إغلاق">✕</button>
+  </header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="tnote" id="tnote"></div>
+  <div class="tchips">
+    <button data-a="chip" data-m="بسّط لي هذا الدرس بمثال من حياتي اليومية">🧸 بسّط لي</button>
+    <button data-a="chip" data-m="ما أهم شيء يجب أن أتذكره في هذا الدرس؟">⭐ أهم فكرة</button>
+    <button data-a="chip" data-m="اسألني سؤالاً واحداً من هذا الدرس لأجيب عنه">❓ اختبرني</button>
+  </div>
+  <form class="tform" id="tform">
+    <input id="tin" type="text" autocomplete="off" placeholder="اكتب سؤالك هنا" aria-label="سؤالك للمعلمة">
+    <button class="btn sm" type="submit" id="tsend">أرسل</button>
+    <button class="btn sm alt" type="button" data-a="tstop" id="tstop" hidden>أوقف</button>
+  </form>
+</aside>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bot" viewBox="0 0 64 64">
+    <path d="M32 6C16 6 4 17 4 31c0 12 9 21 21 21 4 0 6-2 6-5 0-2-1-3-1-5 0-3 2-5 5-5h8c8 0 13-5 13-11C56 15 46 6 32 6z" fill="#FFFFFF" stroke="#1D2647" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="13" cy="33" r="3.6" fill="#F28C28"/><circle cx="17" cy="20" r="3.6" fill="#D6336C"/>
+    <circle cx="50" cy="20" r="3.6" fill="#0FA18F"/><circle cx="53" cy="33" r="3.6" fill="#4C5FD5"/>
+    <circle cx="25" cy="27" r="5.4" fill="#fff" stroke="#1D2647" stroke-width="2.4"/><circle cx="39" cy="27" r="5.4" fill="#fff" stroke="#1D2647" stroke-width="2.4"/>
+    <circle cx="26" cy="28" r="2.3" fill="#1D2647"/><circle cx="40" cy="28" r="2.3" fill="#1D2647"/>
+    <path d="M24 38q8 7 16 0" fill="none" stroke="#1D2647" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46 46l10 10" stroke="#1D2647" stroke-width="4" stroke-linecap="round"/><path d="M53 53l5 5" stroke="#F28C28" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script>
+"use strict";
+/* ================= المحتوى ================= */
+const mc=(q,o,a,k,p=1)=>({t:"mc",q,o,a,k,p});
+const tf=(q,a,k,p=1)=>({t:"tf",q,a:a?1:0,k,p});
+const mt=(q,pairs,k)=>({t:"match",q,pairs,k,p:1});
+
+const UNITS=[
+ {n:1,name:"مجال الرسم",em:"🎨",cls:"u1"},
+ {n:2,name:"مجال الزخرفة",em:"🌸",cls:"u2"},
+ {n:3,name:"مجال الطباعة",em:"🖨️",cls:"u3"},
+ {n:4,name:"مجال النسيج",em:"🧵",cls:"u4"}
+];
+const LESSONS=[
+{id:"1.1",u:1,title:"عناصر التصميم",pages:"10 - 17",
+ obj:["أن أعرّف التصميم بأسلوبي.","أن أذكر أمثلة على استخدامات التصميم في حياتنا.","أن أدرك أن الاسكتش (التخطيط الأولي) خطوة مهمة قبل تنفيذ أي عمل فني."],
+ con:["تعريف التصميم","أهمية التصميم","الاسكتش قبل التنفيذ"],
+ terms:[["التصميم","هو التخطيط لشيء معين وإنشاؤه بطريقة جميلة وممتعة."],["الاسكتش","التخطيط الأولي لأي عمل فني قبل تنفيذه."]],
+ acad:"التصميم هو التخطيط لشيء معين وإنشاؤه بطريقة جميلة وممتعة، مثل تصميم لوحة فنية، أو تصميم بوابة قصر ثم تنفيذها. وأهمية التصميم كبيرة، فمعظم ما نقوم به من ملبس وتنظيم للمنزل يعتمد عليه، ولا يُستخدم في الفنون فقط بل في العمارة والأثاث وحتى ألعابنا. ولا بد لأي عمل فني من اسكتش (تخطيط أولي)، ومنذ بداية الفن التشكيلي استخدمه الفنانون، ومنهم الفنان الإسباني بابلو بيكاسو الذي رسم لوحته على عدة خطوات.",
+ simple:"قبل أن نصنع أي شيء جميل نفكر فيه ونخطط له، وهذا هو التصميم! الملابس التي نلبسها وألعابنا وأثاث بيتنا كلها صُممت قبل صنعها. والرسام يرسم أولاً رسمة خفيفة تسمى الاسكتش، ثم يكمل عمله خطوة بعد خطوة مثل الفنان بيكاسو.",
+ ex:["انظر إلى لعبتك المفضلة وفكّر: كيف صُممت قبل أن تُصنع؟","ارسم اسكتش خفيفاً بالقلم الرصاص لبوابة بيتك أو مدرستك."],
+ drill:["اذكر ثلاثة أشياء في غرفتك تم تصميمها.","ارسم اسكتش لتصميم لعبة تحبها في ثلاث خطوات."],
+ prac:[mc("التصميم هو:",["التخطيط لشيء معين وإنشاؤه بطريقة جميلة","تلوين الرسمة فقط","قص الورق"],0,"تعريف التصميم"),
+  mc("يُستخدم التصميم في:",["الفنون فقط","الفنون والعمارة والأثاث والألعاب","الكتابة فقط"],1,"أهمية التصميم"),
+  tf("لا يحتاج أي عمل فني إلى اسكتش أولي.",0,"الاسكتش قبل التنفيذ"),
+  tf("الفنان بيكاسو رسم لوحته على عدة خطوات.",1,"الاسكتش قبل التنفيذ")],
+ short:{q:"اذكر مثالين على استخدام التصميم في حياتنا.",a:"الملبس، وتنظيم المنزل، والعمارة، والأثاث، والألعاب (مثالان)."},
+ applied:"أرادت أختك الصغيرة لعبة جديدة. كيف تساعدها على تصميمها قبل صنعها؟",
+ quiz:[mc("من أمثلة ما يعتمد على التصميم:",["الملبس والألعاب والأثاث","الأحجار فقط","الغيوم"],0,"أهمية التصميم"),
+  mc("الخطوة الأولى لأي عمل فني هي:",["الاسكتش","التغليف","المسح"],0,"الاسكتش قبل التنفيذ"),
+  tf("بوابة القصر صُممت أولاً ثم نُفذت.",1,"تعريف التصميم")]},
+{id:"1.2",u:1,title:"التخطيط الأولي «الاسكتش»",pages:"18 - 25",
+ obj:["أن أعرّف الاسكتش.","أن أذكر الأداة الأساسية التي يُنفَّذ بها الاسكتش.","أن أتعرف على أمثلة من اسكتشات فنانين عالميين وعرب."],
+ con:["تعريف الاسكتش","تاريخ الاسكتش","الاسكتش والفن العربي"],
+ terms:[["الاسكتش","هو التخطيط الأولي لأي عمل."],["قلم الرصاص","الأداة التي يُنفَّذ بها الاسكتش غالباً، ويعتمد على الخط."]],
+ acad:"يُعتبر الاسكتش المنطلق الحقيقي لأي عمل، ويُنفَّذ غالباً بأقلام الرصاص، وهو نوع من أنواع التصميم ويعتمد أساساً على الخط. وهو التخطيط الأولي لأي عمل. وقد عرفه الفن التشكيلي من بدايته، فنرى اسكتشات لأغلب الفنانين العالميين مثل الفنان الإيطالي ليوناردو دافنشي. ورسم كثير من الفنانين العرب اسكتشات لأعمالهم الفنية، ومنهم الفنان العراقي خالد الجادر، والفنان السعودي ضياء عزيز، والفنانة السعودية صفية بن زقر التي رسمت اسكتشاً لقصر المصمك.",
+ simple:"الاسكتش رسمة أولى بالقلم الرصاص بخطوط خفيفة نرسم بها فكرتنا قبل التلوين. كل الفنانين الكبار يبدأون به، حتى ليوناردو دافنشي وفنانون من بلادنا مثل ضياء عزيز وصفية بن زقر التي رسمت قصر المصمك.",
+ ex:["ارسم بالقلم الرصاص اسكتشاً لمبنى تحبه في حيّك.","قارن اسكتشك بصورة المبنى الحقيقي وأضف التفاصيل الناقصة."],
+ drill:["ارسم اسكتش لشجرة أو بيت مستخدماً الخطوط فقط.","اذكر اسم فنانة سعودية رسمت اسكتشاً لقصر المصمك."],
+ prac:[mc("الاسكتش يُنفَّذ غالباً بـ:",["أقلام الرصاص","الفرشاة الكبيرة","الطين"],0,"تعريف الاسكتش"),
+  mc("يعتمد الاسكتش أساساً على:",["الخط","الخيوط","الطباعة"],0,"تعريف الاسكتش"),
+  tf("الفنانة صفية بن زقر رسمت اسكتشاً لقصر المصمك.",1,"الاسكتش والفن العربي"),
+  tf("الاسكتش لم يعرفه الفنانون العالميون.",0,"تاريخ الاسكتش")],
+ short:{q:"ما هو الاسكتش؟",a:"هو التخطيط الأولي لأي عمل."},
+ applied:"تريدين رسم لوحة لحيّك. كيف تبدئين بالاسكتش؟ وبأي أداة؟",
+ quiz:[mc("من الفنانين العالميين الذين استخدموا الاسكتش:",["ليوناردو دافنشي","نجّار الحي","الطباخ"],0,"تاريخ الاسكتش"),
+  mc("ضياء عزيز فنان:",["سعودي","ياباني","إيطالي"],0,"الاسكتش والفن العربي"),
+  tf("الاسكتش هو التخطيط الأولي لأي عمل.",1,"تعريف الاسكتش")]},
+{id:"2.1",u:2,title:"الزخرفة البدائية والشعبية",pages:"28 - 45",
+ obj:["أن أذكر كيف بدأ الإنسان القديم بالزخرفة.","أن أتعرف على أن الزخرفة ارتبطت بالمجتمع وبيئته.","أن أستنتج أنواع الأشياء التي زخرفها الإنسان قديماً."],
+ con:["بداية ظهور فن الزخرفة","زخرفة الجدران والمقتنيات","دلالات الزخارف الشعبية"],
+ terms:[["الزخرفة","تزيين الأشياء بخطوط وأشكال جميلة."],["الزخرفة الشعبية","زخارف ذات دلالات فنية ورموز مرتبطة بالمجتمع وبيئته."]],
+ acad:"منذ أقدم العصور والإنسان يميل إلى التأمل فيما يحيط به من أشياء، ويحب الجمال. وكانت الطبيعة مصدر إلهامه، فزيّن الكهف والكوخ والبيت البسيط بزخارف بخطوط بدائية ورموز مستمدة من عاداته وتقاليده وحياته الاجتماعية، ومنها زخرفة الجدار برسوم معبرة. ثم زخرف مقتنياته وأدواته بزخارف متعددة. وظهرت زخارف شعبية ذات دلالات فنية ورموز مرتبطة بالمجتمع المحيط بهم، واستخدموا الألوان في الجدران والأبواب والقماش والمعادن وغيرها.",
+ simple:"الإنسان القديم أحب الجمال، فنظر إلى الطبيعة حوله وزيّن بيته وجدرانه وأدواته بخطوط ورسوم جميلة. ومع الوقت صارت الزخارف تحكي عاداتنا وتقاليدنا، ولونوا بها الأبواب والقماش والأواني.",
+ ex:["زخرف ورقة بخطوط ورسوم بسيطة تشبه رسوم الإنسان القديم.","ابحث في بيتك عن إناء أو قماش فيه زخرفة، واذكر ما شكلها."],
+ drill:["ارسم خطوطاً بدائية على ورقة كأنها جدار كهف.","زخرف شكل إناء ورقي بأشكال تحبها."],
+ prac:[mc("كانت مصدر إلهام الإنسان القديم في الزخرفة:",["الطبيعة","السيارات","الحاسوب"],0,"بداية الزخرفة"),
+  mc("زيّن الإنسان القديم بالزخارف:",["الكهف والكوخ والبيت البسيط","الفضاء","البحر"],0,"بداية الزخرفة"),
+  tf("الزخارف الشعبية مرتبطة بالمجتمع وبيئته.",1,"دلالات الزخارف"),
+  tf("زخرف الإنسان جدرانه فقط ولم يزخرف مقتنياته.",0,"زخرفة المقتنيات")],
+ short:{q:"اذكر شيئين زخرفهما الإنسان القديم.",a:"الكهف والكوخ والبيت، والجدران، والمقتنيات والأدوات (شيئان)."},
+ applied:"لو أردتِ تزيين صندوق يحفظ أدواتك بزخرفة تعبر عن عاداتنا، ماذا ترسمين؟",
+ quiz:[mc("من أين استوحى الإنسان القديم زخارفه؟",["من الطبيعة المحيطة به","من الكتب فقط","من الأجهزة"],0,"بداية الزخرفة"),
+  mc("استخدم الناس الألوان في زخرفة:",["الجدران والأبواب والقماش والمعادن","الهواء","الغيوم"],0,"زخرفة المقتنيات"),
+  tf("الزخارف الشعبية لها دلالات ورموز.",1,"دلالات الزخارف")]},
+{id:"2.2",u:2,title:"الزخارف الشعبية السعودية",pages:"46 - 57",
+ obj:["أن أتعرف على الزخرفة الشعبية في المملكة العربية السعودية.","أن أربط بين خامات البناء وجغرافية المنطقة.","أن أصف النقش على الجص في المنازل."],
+ con:["تراث المملكة الفني الشعبي","العمارة الشعبية وخاماتها","النقش على الجص"],
+ terms:[["الزخرفة الشعبية (النقش)","سمة بارزة في الموروث الشعبي ترتبط بالعمارة والمباني."],["النقش على الجص","نقش على الأبواب والتغطية الخارجية والداخلية للمنازل الكبيرة."]],
+ acad:"تتميز المملكة العربية السعودية بتراثها الفني الشعبي لاتساع مساحتها الجغرافية، إضافة إلى اختلاف طبيعة البيئة والسكان، وتحتوي على كنوز فنية ومظاهر اجتماعية وتاريخية وبيئية مميزة. وارتبطت العمارة الشعبية ارتباطاً وثيقاً بجغرافية المنطقة ومناخها من حيث توفر خامات البناء كالأحجار والطين والخشب، ومن أمثلتها قصر الإمارة في نجران. والزخرفة الشعبية أو النقش سمة بارزة في الموروث الشعبي، وترتبط بالعمارة أو المباني في الأبواب وفي التغطية الخارجية والداخلية، ويُطلق عليه النقش على الجص، وتمتاز به المنازل الكبيرة، ويعتني به الناس باعتباره شيئاً من التجميل.",
+ simple:"بلادنا كبيرة وفيها بيئات مختلفة، فبنى الناس بيوتهم بما توفر حولهم من حجر وطين وخشب، مثل قصر الإمارة في نجران. وزينوا بيوتهم بنقوش ملونة جميلة على الجص وعلى الأبواب.",
+ ex:["انظر إلى صورة بيت شعبي وعدّ الأشكال المتكررة في نقوشه.","لوّن باباً رسمته بنقوش شعبية بألوان مبهجة."],
+ drill:["اذكر ثلاث خامات استخدمها الناس لبناء بيوتهم.","صمم نقشاً بسيطاً لباب بيت مستخدماً أشكالاً متكررة."],
+ prac:[mc("من خامات البناء في العمارة الشعبية:",["الحجر والطين والخشب","البلاستيك","الزجاج فقط"],0,"العمارة الشعبية"),
+  mc("يُطلق على النقش الشعبي في المنازل:",["النقش على الجص","الطباعة بالحروف","النسيج"],0,"النقش على الجص"),
+  tf("ارتبطت العمارة الشعبية بجغرافية المنطقة ومناخها.",1,"العمارة الشعبية"),
+  tf("قصر الإمارة في نجران مثال على العمارة الشعبية.",1,"العمارة الشعبية")],
+ short:{q:"لماذا اختلفت خامات البناء من منطقة لأخرى؟",a:"لأنها ارتبطت بجغرافية المنطقة ومناخها وما يتوفر فيها من خامات."},
+ applied:"زرتِ بيتاً شعبياً قديماً. كيف تصفين زخارفه لصديقتك؟",
+ quiz:[mc("تمتاز بالنقش على الجص:",["المنازل الكبيرة","الكتب","القلم"],0,"النقش على الجص"),
+  mc("اتساع مساحة المملكة أدى إلى:",["تنوع تراثها الفني الشعبي","اختفاء الفن","توحد البيوت"],0,"تراث المملكة"),
+  tf("النقش يوجد في الأبواب والتغطية الخارجية والداخلية للمباني.",1,"النقش على الجص")]},
+{id:"3.1",u:3,title:"أطبع بوحداتي الهندسية",pages:"60 - 65",
+ obj:["أن أروي قصة اكتشاف الطباعة.","أن أطبع بأوراق الشجر الطبيعية وبكف اليد.","أن أكوّن أشكالاً أكبر من وحدات هندسية بسيطة."],
+ con:["قصة اكتشاف الطباعة","الطباعة بالأثر المباشر","تكوين أشكال من وحدات هندسية","تعليمات السلامة"],
+ terms:[["الطباعة بالأثر المباشر","طباعة شكل ورقة طبيعية على السطح بوضع اللون عليها ثم الضغط."],["الوحدة الزخرفية","شكل يتكرر طباعته لتكوين مساحات مطبوعة."]],
+ acad:"تجارب الطباعة بكف اليد بلون واحد وبألوان متعددة أنتجت أشكالاً مختلفة. وتحكي القصة أن صياداً كان يمشي في الغابة، فنزل المطر وبللت ملابسه، فبحث عن مكان جاف ونام تعباً تحت شجرة على أوراق الأشجار الجافة. وعندما استيقظ وجد آثار أشكال الأوراق والنباتات على ملابسه، ومن هنا جاءت فكرة تزيين الملابس وتلوينها. وللطباعة بأوراق الشجر نضع اللون على الورقة ثم نضغطها على السطح. ولبناء علاقات جمالية نكرر طباعة الوحدات الزخرفية لتصبح لدينا مساحات مطبوعة. ومن الأشكال الهندسية الصغيرة نكوّن أشكالاً أكبر، مثل قارب من وحدات هندسية. تعليمات هامة: نستخدم ألواناً مائية أو ألواناً قابلة للغسيل، ونلبس معطفاً للرسم يقي ملابسنا من الألوان.",
+ simple:"اكتشف صياد الطباعة بالصدفة حين وجد أوراق الشجر تركت شكلها على ملابسه! ونحن نضع لوناً على ورقة شجر ونضغطها على الورق فتظهر صورتها. وبأشكال هندسية صغيرة مثل المثلث والمستطيل نصنع قارباً جميلاً. ولا ننسى معطف الرسم والألوان القابلة للغسيل.",
+ ex:["اطبع كف يدك بلونين مختلفين على ورقة.","كوّن شكل قارب من مثلثات ومستطيلات ورقية ثم اطبع وحداته."],
+ drill:["اجمع ثلاث أوراق شجر واطبع كلاً منها بلون مختلف.","اذكر لماذا نلبس معطف الرسم أثناء الطباعة."],
+ prac:[mc("اكتشف الصياد فكرة الطباعة عندما:",["وجد أشكال الأوراق على ملابسه","رسم بالفحم","نسج قماشاً"],0,"قصة اكتشاف الطباعة"),
+  mc("الألوان المناسبة لنشاط الطباعة:",["مائية أو قابلة للغسيل","ألوان لا تُغسل","ألوان زيتية ثقيلة"],0,"تعليمات السلامة"),
+  tf("نكرر الوحدات الزخرفية لتكوين مساحات مطبوعة.",1,"الطباعة بالأثر المباشر"),
+  tf("لا نحتاج إلى معطف أثناء الطباعة بالألوان.",0,"تعليمات السلامة")],
+ short:{q:"كيف نطبع بورقة شجر طبيعية؟",a:"نضع اللون على الورقة ثم نضغطها على الورق أو القماش."},
+ applied:"تريدين تزيين منديل قماشي بأوراق الشجر. اشرحي الخطوات والتعليمات التي ستتبعينها.",
+ quiz:[mc("نكوّن شكلاً أكبر من:",["وحدات هندسية بسيطة","خيوط فقط","ورق أبيض فقط"],0,"تكوين أشكال هندسية"),
+  mc("تقيك الملابس من الألوان:",["معطف الرسم","القلم","المسطرة"],0,"تعليمات السلامة"),
+  tf("جرّبنا الطباعة بكف اليد بلون واحد وبألوان متعددة.",1,"الطباعة بالأثر المباشر")]},
+{id:"3.2",u:3,title:"تكوينات وملامس مطبوعة",pages:"66 - 71",
+ obj:["أن أستنتج الزخارف الهندسية في الكائنات الحية.","أن أعرّف الوحدة وعلاقتها بالكل.","أن أكوّن تكوينات مطبوعة بتكرار الوحدات."],
+ con:["زخارف هندسية في الطبيعة","الوحدة وعلاقتها بالكل","التكرار بأساليب مختلفة"],
+ terms:[["الوحدة","علاقات الأشكال ببعضها وعلاقة الجزء منها بالكل، وليس شرطاً أن تكون الأشكال كلها متشابهة."],["التكرار","إعادة طباعة الوحدة لتكوين تصميم."]],
+ acad:"جمّل الخالق عز وجل ريش الطيور وجلود الحيوانات وأجنحة الفراشات بتكوينات زخرفية هندسية متنوعة، فتبارك الله أحسن الخالقين. ويظهر ريش الطاووس في تكرار جميل، وتظهر الزخارف على أجنحة الفراشات في تنوع بديع. وتقوم النحلة ببناء خلاياها بتكرار جميل ومنظم لأشكال هندسية متقنة. ولعمل تكوينات مطبوعة نزين بها أشياءنا نستخدم الوحدة والتكرار بأساليب مختلفة. والوحدة هي علاقات الأشكال ببعضها وعلاقة الجزء منها بالكل، وليس شرطاً أن تكون الأشكال كلها متشابهة، فهناك أنواع مختلفة أو متشابهة للوحدات الزخرفية التي نزخرف بها ملابسنا.",
+ simple:"انظري إلى ريش الطاووس وأجنحة الفراشة وبيت النحل: كلها أشكال تتكرر بجمال! وخلايا النحل أشكال هندسية متقنة. ونحن نصنع الوحدة ثم نكررها بالطباعة ونزين بها ملابسنا وأشياءنا.",
+ ex:["ابحث عن حيوان أو طائر فيه أشكال متكررة وارسم وحدته.","اطبع وحدة بلونين متبادلين ثلاث مرات."],
+ drill:["اذكر ثلاثة كائنات فيها زخارف هندسية.","كوّن تصميماً بتكرار وحدتين مختلفتين."],
+ prac:[mc("تبني النحلة خلاياها بأشكال:",["هندسية متقنة","عشوائية","دائرية فقط"],0,"زخارف هندسية في الطبيعة"),
+  mc("الوحدة في الزخرفة هي:",["علاقة الأشكال ببعضها والجزء بالكل","لون واحد","ورقة بيضاء"],0,"الوحدة والتكرار"),
+  tf("يظهر ريش الطاووس في تكرار جميل.",1,"زخارف هندسية في الطبيعة"),
+  tf("لا بد أن تكون كل الأشكال في الوحدة متشابهة تماماً.",0,"الوحدة والتكرار")],
+ short:{q:"اذكر مثالين على زخارف هندسية في الكائنات الحية.",a:"ريش الطاووس، وأجنحة الفراشات، وخلايا النحل (مثالان)."},
+ applied:"تريدين تزيين حقيبة قماشية بتكوين مطبوع مستوحى من الطبيعة. ماذا تختارين ولماذا؟",
+ quiz:[mc("تظهر الزخارف في تنوع بديع على:",["أجنحة الفراشات","الأحجار فقط","الحديد"],0,"زخارف هندسية في الطبيعة"),
+  mc("نستخدم لعمل التكوينات المطبوعة:",["الوحدة والتكرار","الحذف فقط","القص فقط"],0,"الوحدة والتكرار"),
+  tf("خلايا النحل أشكال هندسية منظمة ومتقنة.",1,"زخارف هندسية في الطبيعة")]},
+{id:"3.3",u:3,title:"طباعة وحدات ذات ملامس مختلفة",pages:"72 - 79",
+ obj:["أن أتعرف على فن طباعة الملامس.","أن أميّز بين الملمس الطبيعي والصناعي.","أن أصنع قالب طباعة بالحفر على المطاط."],
+ con:["فن طباعة الملامس","الخامات ذات الملامس","صنع قالب المطاط","الأدوات والخطوات"],
+ terms:[["طباعة الملامس","طباعة تتكون ملامسها بالحفر على الخامة المناسبة لاستخدامها كقالب."],["الملمس الصناعي","ملمس تدخّل الإنسان في تكوينه مثل الفلين والخيش."]],
+ acad:"يعتمد هذا النوع على الملامس، وهذه الملامس يتم تكوينها بواسطة الحفر على الخامة المناسبة لاستخدامها كقالب للطباعة. وهناك كثير من الخامات التي لها ملامس خاصة بها، ويُعتبر هذا الملمس إما طبيعياً أو صناعياً. فالملامس الطبيعية تكونت دون تدخل الإنسان مثل الأحجار والمرجان، أما الملامس الصناعية فهي التي تدخّل الإنسان في تكوينها مثل الفلين والخيش. وللتجربة نحضر قطعة نقود معدنية ونضع على وجهها لوناً سائلاً ثم نضغطها على ورقة، فنلاحظ أن العناصر البارزة هي التي طُبعت، لكن بشكل معكوس. ولعمل قالب طباعة الملامس نحتاج: قطعة خشب 10×10 سم، صمغ، قطعة مطاط من إطار سيارة، ورق كانسون، ألوان أكريليك، مقص، قلم رصاص، فرشاة، فليكس. والخطوات: نقص المطاط ليكون 10×10 ونثبته على الخشب بالغراء، ثم نرسم بالرصاص حرفي العين والألف المقصورة. وسنطبع بها الحروف العربية، والجزء البارز هو الذي يُطبع.",
+ simple:"الأشياء الخشنة والبارزة تترك أثرها إذا لوّناها وضغطناها! جرّبي قطعة نقود: العناصر البارزة تظهر على الورقة بشكل معكوس. وسنصنع قالباً من مطاط نقصه بحجم 10×10 ونحفر عليه الحروف العربية ونطبعها. انتبهي عند استخدام المقص.",
+ ex:["اطبع قطعة نقود معدنية على ورقة، ولاحظ ما الذي ظهر وكيف ظهر.","ابحث عن ثلاثة أشياء ملمسها مختلف واذكر طبيعي أم صناعي."],
+ drill:["صنّف: حجر، فلين، مرجان، خيش، إلى طبيعي وصناعي.","اذكر ثلاثة من أدوات عمل قالب المطاط."],
+ prac:[mc("من الملامس الطبيعية:",["الأحجار والمرجان","الفلين والخيش","الورق الأبيض"],0,"الملامس الطبيعية والصناعية"),
+  mc("يظهر في طباعة قطعة النقود:",["العناصر البارزة بشكل معكوس","العناصر الغائرة فقط","لا شيء"],0,"طباعة الملامس"),
+  tf("الفلين والخيش من الملامس الصناعية.",1,"الملامس الطبيعية والصناعية"),
+  tf("نتعامل مع المقص بحذر أثناء صنع القالب.",1,"تعليمات السلامة")],
+ short:{q:"ما الحرفان اللذان رسمناهما على قطعة المطاط؟",a:"حرف العين والألف المقصورة (ع، ى)."},
+ applied:"تريدين طباعة الحرف الأول من اسمك بقالب مطاط. اشرحي الخطوات.",
+ quiz:[mc("نثبت قطعة المطاط على الخشب بـ:",["الغراء","الملح","الماء"],0,"صنع قالب المطاط"),
+  mc("مقاس قطعة الخشب في الدرس:",["10×10 سم","30×30 سم","5×5 سم"],0,"صنع قالب المطاط"),
+  tf("الجزء البارز من القالب هو الذي يُطبع.",1,"طباعة الملامس")]},
+{id:"4.1",u:4,title:"النسيج البسيط الملون",pages:"82 - 92",
+ obj:["أن أعرّف النسيج وأميّز السدى من اللحمة.","أن أذكر أمثلة على أهمية النسيج في حياتنا اليومية.","أن أنفذ نسيجاً بسيطاً ملوناً."],
+ con:["بدايات فن النسيج","تعريف النسيج: السدى واللحمة","أهمية النسيج في حياتنا","المنسوجات الشعبية"],
+ terms:[["النسيج","تشابك وتقاطع خيوط طولية تسمى السدى مع خيوط عرضية تسمى اللحمة."],["السدى","الخيوط الطولية في النسيج."],["اللحمة","الخيوط العرضية في النسيج."]],
+ acad:"يُعتبر النسيج من أقدم الحرف والصناعات التي نشأت مع الإنسان لستر نفسه ووقايتها من العوامل الجوية، وقد استخدم الإنسان الألياف والفروع النباتية التي أمدته بها بيئته لينسج منها ملابسه وغير ذلك من احتياجاته، ومن نماذج الأنسجة في الطبيعة عش الطائر. والنسيج هو تشابك وتقاطع خيوط طولية تسمى السدى مع خيوط عرضية تسمى اللحمة. وللنسيج أهمية في حياتنا اليومية؛ فمنه الملابس والستائر والمفارش وأقمشة المناديل والكراسي والسيارات، وملابس رجال الأمن والطبيب. ومن القطع النسيجية الجمالية المعلقات والمفارش. وللمنسوجات الشعبية القديمة في المملكة قيم جمالية.",
+ simple:"النسيج هو أن نُدخل الخيوط العرضية (اللحمة) بين الخيوط الطولية (السدى) فوق وتحت لتتكون قطعة قماش. وكل ملابسنا وستائرنا ومفارشنا من النسيج! حتى الطيور تنسج أعشاشها. وسننسج قطعة ملونة جميلة.",
+ ex:["انظر إلى قطعة قماش وحدد الخيوط الطولية والعرضية.","اعمل نسيجاً صغيراً بشرائط ورقية ملونة بالتناوب."],
+ drill:["اذكر أربعة أشياء في بيتك مصنوعة من النسيج.","نفّذ نسيجاً بلونين من الورق مع التناوب."],
+ prac:[mc("الخيوط الطولية في النسيج تسمى:",["السدى","اللحمة","القالب"],0,"السدى واللحمة"),
+  mc("الخيوط العرضية في النسيج تسمى:",["اللحمة","السدى","الاسكتش"],0,"السدى واللحمة"),
+  tf("عش الطائر من نماذج الأنسجة في الطبيعة.",1,"بدايات فن النسيج"),
+  tf("لا يدخل النسيج في ملابسنا ولا ستائرنا.",0,"أهمية النسيج")],
+ short:{q:"ما الفرق بين السدى واللحمة؟",a:"السدى هي الخيوط الطولية، واللحمة هي الخيوط العرضية."},
+ applied:"تريدين صنع مفرش صغير بألوان زاهية لغرفتك. ما الخيوط التي ستجعلينها طولية وما التي ستجعلينها عرضية؟",
+ quiz:[mc("استخدم الإنسان القديم لينسج ملابسه:",["الألياف والفروع النباتية","المعادن","الزجاج"],0,"بدايات فن النسيج"),
+  mc("من القطع النسيجية الجمالية:",["المعلقات والمفارش","الحجارة","الأقلام"],0,"أهمية النسيج"),
+  tf("النسيج تشابك وتقاطع خيوط طولية مع خيوط عرضية.",1,"السدى واللحمة")]}
+];
+const UNIT_TESTS={
+1:[mt("صِل كل مصطلح بمعناه:",[["التصميم","تخطيط لشيء معين وإنشاؤه بطريقة جميلة"],["الاسكتش","التخطيط الأولي لأي عمل"],["قلم الرصاص","أداة تنفيذ الاسكتش غالباً"]],"تعريف الاسكتش"),
+   tf("استخدم الفنان بيكاسو الخطوات في رسم لوحته.",1,"الاسكتش قبل التنفيذ"),
+   mc("الفنانة التي رسمت اسكتشاً لقصر المصمك:",["صفية بن زقر","خالد الجادر","بيكاسو"],0,"الاسكتش والفن العربي")],
+2:[mt("صِل بين العبارة والموضوع:",[["زيّن الكهف بخطوط بدائية","الزخرفة البدائية"],["النقش على الجص","الزخرفة الشعبية السعودية"],["قصر الإمارة في نجران","العمارة الشعبية"]],"دلالات الزخارف"),
+   tf("ارتبطت العمارة الشعبية بجغرافية المنطقة وخاماتها.",1,"العمارة الشعبية"),
+   mc("الخامات الشائعة في العمارة الشعبية:",["الحجر والطين والخشب","الحديد فقط","الزجاج"],0,"العمارة الشعبية")],
+3:[mt("صِل بين الوصف ونوعه:",[["الأحجار والمرجان","ملمس طبيعي"],["الفلين والخيش","ملمس صناعي"],["ريش الطاووس","زخرفة هندسية في الطبيعة"]],"الملامس الطبيعية والصناعية"),
+   tf("نلبس معطف الرسم ونستخدم ألواناً قابلة للغسيل في الطباعة.",1,"تعليمات السلامة"),
+   mc("في طباعة قطعة النقود يُطبع:",["العنصر البارز","العنصر الغائر فقط","لا شيء"],0,"طباعة الملامس")],
+4:[mt("صِل المصطلح بمعناه:",[["السدى","الخيوط الطولية"],["اللحمة","الخيوط العرضية"],["النسيج","تشابك وتقاطع الخيوط"]],"السدى واللحمة"),
+   tf("عش الطائر نموذج من الأنسجة في الطبيعة.",1,"بدايات فن النسيج"),
+   mc("من أمثلة المنتجات النسيجية:",["الستائر والمفارش والملابس","الأحجار","الألوان"],0,"أهمية النسيج")]
+};
+const FINAL=[
+ mc("التصميم هو:",["التخطيط لشيء وإنشاؤه بطريقة جميلة","القص فقط","التلوين فقط"],0,"تعريف التصميم",2),
+ mc("يُنفَّذ الاسكتش غالباً بـ:",["قلم الرصاص","الصمغ","الخيط"],0,"تعريف الاسكتش",2),
+ tf("زخرف الإنسان القديم الكهف والكوخ بخطوط بدائية.",1,"بداية الزخرفة"),
+ mc("يُطلق على النقش في المنازل الكبيرة:",["النقش على الجص","الطباعة بالحروف","النسيج"],0,"النقش على الجص",2),
+ mc("اكتُشفت الطباعة حين ظهرت:",["أشكال الأوراق على ملابس الصياد","أشكال النجوم","رسومات الكهف"],0,"قصة اكتشاف الطباعة",2),
+ mc("الملمس الطبيعي مثل:",["الأحجار والمرجان","الفلين","الخيش"],0,"الملامس الطبيعية والصناعية"),
+ mc("الخيوط الطولية في النسيج:",["السدى","اللحمة","القالب"],0,"السدى واللحمة",2),
+ tf("للنسيج أهمية كبيرة في ملابسنا وستائرنا ومفارشنا.",1,"أهمية النسيج")
+];
+
+
+/* ============== أدوات ============== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const LID={};LESSONS.forEach(l=>{LID[l.id]=l;l.prac.forEach((it,i)=>it.__i=i);});
+const TAGL={};
+LESSONS.forEach(l=>[...l.prac,...l.quiz].forEach(it=>{if(it.k&&!TAGL[it.k])TAGL[it.k]=l.id;}));
+const QZ={};
+LESSONS.forEach(l=>QZ["L"+l.id]={id:"L"+l.id,title:"اختبار الدرس "+l.id+": "+l.title,items:l.quiz,lid:l.id,kind:"lesson",u:l.u});
+UNITS.forEach(u=>QZ["U"+u.n]={id:"U"+u.n,title:"اختبار الوحدة "+["الأولى","الثانية","الثالثة","الرابعة"][u.n-1]+" ("+u.name+")",items:UNIT_TESTS[u.n],kind:"unit",u:u.n});
+QZ.FINAL={id:"FINAL",title:"الاختبار النهائي الشامل للمقرر",items:FINAL,kind:"final"};
+const unitOf=n=>UNITS[n-1];
+
+/* ============== الحالة ============== */
+const KEY="art3-platform-v1";
+const defState=()=>({visited:{},acts:{},grades:{},tags:{},last:null,name:"",sid:"",cls:"",av:0,fav:0});
+let S=(()=>{try{const r=localStorage.getItem(KEY);if(r)return Object.assign(defState(),JSON.parse(r));}catch(e){}return defState();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}queueSync();}
+function rec(tag,c,n){if(!tag||!n)return;const t=S.tags[tag]||(S.tags[tag]={c:0,n:0});t.c+=c;t.n+=n;save();}
+const gr=id=>S.grades[id];
+const lessonDone=id=>{const g=gr("L"+id);return !!g&&g.best/g.max>=0.6;};
+function progress(){
+  const dl=LESSONS.filter(l=>lessonDone(l.id)).length;
+  const da=LESSONS.filter(l=>S.acts[l.id]).length;
+  return{dl,da,pct:Math.round((dl+da)/(2*LESSONS.length)*100)};
+}
+function resumeLesson(){
+  if(S.last&&LID[S.last.lid]&&!lessonDone(S.last.lid))return S.last;
+  const nx=LESSONS.find(l=>!lessonDone(l.id));
+  return nx?{lid:nx.id,tab:S.visited[nx.id]?"learn":"goals"}:(S.last||{lid:LESSONS[0].id,tab:"goals"});
+}
+
+/* ============== التنقل ============== */
+const V={name:"home"};
+let PR={};let Q=null;
+function go(v){Object.assign(V,{name:"home",lid:null,tab:null,qid:null,mode:"simple",confirmReset:false,draft:null},v);render();window.scrollTo(0,0);}
+function render(){
+  const app=$("#app");
+  ({welcome:rWelcome,home:rHome,lesson:rLesson,quiz:rQuiz,hub:rHub,dash:rDash,teacher:rTeacher,tstudent:rTStudent})[V.name](app);
+  const cur=(V.name==="teacher"||V.name==="tstudent")?"teacher":V.name==="lesson"||V.name==="home"||(V.name==="quiz"&&QZ[V.qid].kind==="lesson")?"home":V.name==="dash"?"dash":"hub";
+  ["home","hub","dash","teacher"].forEach(k=>{const b=$("#n-"+k);if(k===cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  const wl=V.name==="welcome";document.querySelector(".nav").hidden=wl;$("#fab").style.display=wl?"none":"";
+  applyFav(wl&&V.draft?V.draft.fav:S.fav);
+  updateTutorSub();
+}
+function status(id){
+  if(lessonDone(id))return['<span class="chip stat st-done">مكتمل ✓</span>'];
+  if(S.visited[id])return['<span class="chip stat st-go">بدأت</span>'];
+  return['<span class="chip stat">جديد</span>'];
+}
+
+/* ============== الرئيسية ============== */
+function rHome(app){
+  const p=progress(),r=resumeLesson(),rl=LID[r.lid];
+  const started=Object.keys(S.visited).length>0;
+  app.innerHTML=`
+  <section class="card hero">
+    <div class="cover"><img alt="غلاف كتاب التربية الفنية، الصف الثالث الابتدائي، طبعة 1448هـ" src="data:image/jpeg;base64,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3Mee5oDl12JKKKKCwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKazqgy7BRnGScUCRGcoHUuvVQeRSugsOooopgFFFFABRRSZBzg9OtAC0UUUAFFRmeELuMqYLbc7h19KkpJpjsFFFFMQUUUUAFFFISAMk4AoAWiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKgvZGisp5EOGSMkH0OKraZqsWoR7Wwk4HzJ6+4rN1Yqag92WoSceZbGhRRRWhAUUUUAFFFFABRRRQAUUUUAV7yyhvohHOCQDkYOMGsq/Sz0mdJrcATswBXdnavc49+laepTSwWErwqzSYwu0ZxnvXKx+bLFPF5AeQje8jZ3ADk15uMqRjKyXvPqd2Gg5K7enY7Sk3DcFyMkZxWJB4ktkgjWWKUuqgMQBgn86gTWok1WS7eOUxSRhUGBkD8/UGtnjKVlZ/8AyWGqa3RptaXK6mLlr0iDp5fT6D0/GrV1FJNbSRxSmJ2GA47VhXutRXMttJHHL5UMgZwQBk9u/saff+IUktzHbLKjtjLEAYHtz1rP6zQipK+n5+hfsKrcdC9psqWqrZT3qSz5OFBzt9s1R09r9NangEgZN5aXcOMeo9DVBbiwivoJ4Y51SPlwcEk/nWrpdyl5rNzcRKyxtGM7uueB/SsIVFUcI32fR9LGs4OClK26697ln7a514WnSMRHj1PBzWgQCCD0NZcsLf8JLBIo48klv1H9RWrXoUXJ83N3OOokuW3Yyp9H0yG3ZpAUUHduL4/CpdGujd2O8gDa5UAdh2H5GsPUrqZtTaSaEtGjYSOQELip7HUv7KmuIrqF13sHCpj5c845+orghiKca2i5VsdcqM5U9Xd7nSMwVSzEADkk9qCQBknAFc7qWtRXtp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yW1zGJIZVKup7g0yxsLXTLRLSzhEUKZ2oCTjJz3qxRQAVGtvCk7zrEiyyAK8gUBmAzgE98ZP502S6iiYh9wwQM7Dg5IH9RT/ADY9pbeNoO0n0OcfzqeaPcfKx9FJkZxnmmechmMOTvVQx44x9fwp3SCxJRVYX0JmeEt86uF2gEnnoanR1kQOhypGQaSlGWzBxa3HUU3cNxXB4Gc44/OmSXEUT7HbadpfpxgdabaWrBJslooopiCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKpz29xK8hXy1EiiPO45A55+vPFXKKmUVJWZUZcuxntpKtJ5pu7gycYYlT0II7eoFWJIpY1H2bZneWYOSAc/SrFFSqUVsNzk9ynBp6xSpM8skkqLtBZsjHpTWtbl4JFkaJ3dBHkEqMc8nr61eopeyjayD2kr3Ky2SrLBKZHJgTaBxg8YyeM/rRLZK8cUayPGsTbhtxz+dWaKr2cbWsLnluUbixkumkaVyFK7VjRuGxzzkfypLbTfKV0kkLxlWVV5O0HGRkn2HpV+ip9jC/MyvaStYKKKK1MwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKiuJvs8DylGcIMlVxn9SBUtQXlpBf2ktpdRiSCZSroSRuB7cUARxapYy28c63UISSJZlLOB8h6N9OamFxC07QCQGRUEhX/ZJIB/Q1gz+A9AlDsltKkrRmNWN1MQqnnbt3425529KuS+HLMaYdPtFW0hePyZPLQHMZJJUZ6Zyee2fpQBbvtVs9N2fapdgbdyFJA2oznOOnyqx59KtCRGZlDqWU4YA8jvWPB4R0aC6luVgmeSZdsnm3UsgcbSuSGY5O1iMnsakXw/bPLey3EkjSXkqyM0Mjwldq7VwVbcOM5wecmgC1Nqtnbw3kskpAsgWmG07gAu7IHU8Z6dcGoH160iWRpUnVEcIWELMMkgDoOvI4rPfwPpBuBIougr585WvbhjLkEdTJx95v8AvojuavzeHNMuL43skc5lZxIcXUqoWGP4A23+EZGOcc5oAuR31tKrMsyALvzuOCArFWPPYEdap3HiHToI45RMssLvGvmo67Bv+6ckjI78ZqP/AIRuzFxezI0qNdxPH/rpGEe8lnKgsVGTg8AdKbP4Q0K4VEayZI0AAihnkij4JIyisFPLN1HegDaooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAzL7X9O0st/aF1FboQxiZ3H73bjcB7gkDHU1nv4/8Kx3AhOtWxJ3fMr5UYBPXpzg49ePUZ1BommiWeVbVVe4OZWViC3OT0PGTycdav0Acs/xD8PtKqWl4t1iUI6wgs5BB+ZVHLc9cc+1Sp470HeDJqtnslZFhKOSfmzjeCPl6c56d66SkKhhggHnPNAGVpWsy6jpq3LWixyskbKglyrl0DYDYHrj8KWx8SaXqd1Lb2c5lMSKzOFIT5jgDPrngj146g4u3tja6jb+RdwiWPIbBJGCOhBHSiSxtZbL7E8CG32hPLxgADpj0xgUAZOleLdN1GRbYXUD3eZd8UD7ygQ8kjhhntxS6L4qsdc1a7srORJlgRJEmjYFWVgODzkEE98fpV46Hpxg8g2/7opsMe9tpBOTkZ5JPU9TV4AKoVQAAMADtQAtFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAEUtzFC4SRtpKluh6DrTkmjl+5IrcAnB6A9Kjm3eZhXdR5bcBMjPr9famqgc5Ko7EI3zJtbjuff2oJu7lmmswRSzHAUZJpqkjjnqflPXr169Kq6jaSahYS20c3ltINu8DK43DIx64GPzoHcyv+EttJmWW2u7T7LLDHJC8zMpdiX3LjrnhO2Ru78CpovEkbXU0LAtHaRE3EiRsWLYjKlUGTht7gDrlDjNSyaLDNCkbzvuG6MSxQojKCOmQvABHHboDmprDRdNtoIBFYwqYXZ0PkhCHPBbAH3sd+tAk3coQ6zNaXKafIDMwumjknmkUfKUkcHA5HKKOmMMMZwcC+L7SPTLW/ninaC6lSGCaKE4nYgksqfeCgKeoyccA8Z07jRdKuxKLnTbWYTury+ZCreYyjALZHJA45qrqHh2PUFtY2vriOO3UqU2ROsoJB+YOjD+EdMUFElvq63GqJZoyyOYVldYgzIiNu2t5mMHOBheD1PIrUqrDplhburxWcCOrmQMIwDvIwWz6kEgnrzVqgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooqhNYTtqMl3FeSR77YwqhYsiPnIfZ0J/woAv0VmXWky3N1cy/brmNZrdYlWOZlCOCSXAHQn5fy9zU0r6pGlusFraTEqPPaS5aPaePugI27v1xQBdorO1KxvLiO9FrdNE1xaGKP5yojf5sMODj73J9hUM9jqsst2YrtYBcQxIjCQt5LDduIG0dcjnP4DFAGvRWfqttfXmjSQW7Qx3bqoDMzBFPGSCOfXH4ZrGceMRFLbzJpbrcKsUTR3EwaM7TuJYRHGcZB4weOcigDqaKy9DTW44JE1k2ZI2iL7NI78AYO4sASc1qUAFFFFABRRRQAUUUUAFFFFABSEAjB5pjKxfIfHAwOaFV1GN4P1FAh5oIBHODTAjBcb/xIP+NHl4GA3U5NAElFReUf75zx39KeilVwTk5PNADqKKKBhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRWL/buo/wDQp6v/AN/bT/4/WzQAxwN27ZuOOtAUH5thBzUlFArESZJ+aIrx1J/z60/Yuc4p1FAWG7F9KUAAYFLRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoorLu9Wvba6eGLw9qV2i4xNDJbBG47b5Vb25A6UAalFQWc8lzapNNaTWjtnMMxQuvOOdjMvPXgnrRQBPWRczSr4x02ASOIn0+7dowx2swktwCR6gM2PqfWtesW6/wCR40v/ALBt5/6MtaANqiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAyPE00sGlwvDI8bHULJCUYglWuYlYcdiCQfUE1r1i+K/8AkEQf9hKw/wDSuKtqgAooooA//9k="></div>
+    <div>
+      ${S.name?`<div class="greet"><span class="av" aria-hidden="true">${AVS[S.av||0]}</span><b>أهلاً ${esc(S.name)}!</b><button class="btn sm alt" data-a="profile">بياناتي</button></div>`:""}<h1>التربية الفنية</h1>
+      <p class="sub">الصف الثالث الابتدائي، الجزء الأول، طبعة 1448هـ<br>إعداد المعلمة: فاطمه الشهراني</p>
+      <div class="row"><div class="bar" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة الإنجاز"><i style="width:${p.pct}%"></i></div><span class="pct">${p.pct}%</span></div>
+      <button class="btn" data-a="lesson" data-l="${r.lid}" data-tab="${r.tab||"goals"}">${started?"استكملي التعلم":"ابدئي التعلم"}</button>
+      <div class="muted" style="font-size:15px;margin-top:8px">${started?"آخر درس: "+esc(rl.id+" "+rl.title):"ابدئي من الدرس "+esc(rl.id)+": "+esc(rl.title)}</div>
+    </div>
+  </section>
+  <div class="units">${UNITS.map(u=>{
+    const ls=LESSONS.filter(l=>l.u===u.n),d=ls.filter(l=>lessonDone(l.id)).length;
+    return`<section class="card unit ${u.cls}" aria-label="${esc(u.name)}">
+      <div class="uh"><span class="em" aria-hidden="true">${u.em}</span><h2>${"الوحدة "+["الأولى","الثانية","الثالثة","الرابعة"][u.n-1]+": "+esc(u.name)}<small>${ls.length} دروس، أكملت ${d}</small></h2></div>
+      <div class="ub">${ls.map(l=>`<button class="lrow" data-a="lesson" data-l="${l.id}"><span class="n">${l.id}</span><span class="t">${esc(l.title)}<small>الصفحات ${l.pages}</small></span>${status(l.id)[0]}</button>`).join("")}</div>
+    </section>`;}).join("")}</div>`;
+}
+
+/* ============== الدرس ============== */
+const TABS=[["goals","🎯 أهدافي"],["learn","📖 تعلّم"],["do","✂️ جرّب"],["practice","✏️ تدرّب"],["quiz","⭐ اختبري نفسي"]];
+function rLesson(app){
+  const l=LID[V.lid],u=unitOf(l.u);V.tab=V.tab||"goals";
+  S.visited[l.id]=1;S.last={lid:l.id,tab:V.tab};save();
+  app.innerHTML=`<div class="${u.cls}">
+    <div class="crumb"><button class="btn sm alt" data-a="home">→ الدروس</button><span class="chip" style="background:var(--${"u"+u.n+"t"})">${u.em} ${esc(u.name)}</span></div>
+    <header class="card lhead"><h1>الدرس ${l.id}: ${esc(l.title)}</h1><div class="muted" style="font-size:15px">الصفحات ${l.pages} من كتابك</div></header>
+    <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button class="tab" role="tab" data-a="tab" data-tab="${k}" aria-selected="${V.tab===k}">${t}</button>`).join("")}</div>
+    <div class="card panel" role="tabpanel">${tabBody(l)}</div></div>`;
+}
+function tabBody(l){
+  const t=V.tab;
+  if(t==="goals")return`
+   <section><h3>ما الذي سأتعلمه؟</h3><ul class="goals">${l.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></section>
+   <section><h3>أفكار الدرس</h3><div class="chips">${l.con.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div></section>
+   <section><h3>كلمات جديدة</h3>${l.terms.map(([a,b])=>`<div class="term"><b>${esc(a)}</b><div>${esc(b)}</div></div>`).join("")}</section>
+   <button class="btn" data-a="tab" data-tab="learn">هيا نتعلم</button>`;
+  if(t==="learn")return`
+   <div class="seg" role="group" aria-label="نوع الشرح"><button data-a="mode" data-m="simple" aria-pressed="${V.mode==="simple"}">شرح مبسط</button><button data-a="mode" data-m="book" aria-pressed="${V.mode==="book"}">شرح الكتاب</button></div>
+   <p class="read ${V.mode==="book"?"book":""}">${esc(V.mode==="simple"?l.simple:l.acad)}</p>
+   <div class="qtools"><button class="btn sm" data-a="ask" data-msg="لم أفهم هذا الدرس جيداً، هل تشرحه لي بطريقة أسهل؟">🤔 لم أفهم</button><button class="btn sm alt" data-a="tab" data-tab="do">جرّبي بيدك ←</button></div>`;
+  if(t==="do"){
+    const done=!!S.acts[l.id];
+    return`<section><h3>أمثلة تطبيقية</h3><ul class="steps">${l.ex.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></section>
+    <section class="todo"><h3>تمارين تدريبية</h3>${l.drill.map((d,i)=>`<label><input type="checkbox" aria-label="تم"><span>${esc(d)}</span></label>`).join("")}</section>
+    <button class="btn done-btn ${done?"alt":""}" data-a="act">${done?"✓ نفّذت النشاط العملي":"نفّذت النشاط العملي"}</button>`;
+  }
+  if(t==="practice"){
+    const items=l.prac.map((it,i)=>{
+      const key=l.id+":"+i,a=PR[key];
+      return`<div class="q"><p class="qt"><span class="qn">${i+1}</span>${esc(it.q)}</p>${optsHTML(it,i,a,a!==undefined,"pr")}
+        ${a!==undefined?fbHTML(it,a):`<div class="qtools"><button class="btn sm alt" data-a="hint" data-src="pr" data-i="${i}">💡 ألمح لي</button></div>`}</div>`;}).join("");
+    return`<p class="muted" style="margin-top:0">تدريبات سريعة، والمعلمة الذكية يساعدك بتلميحات.</p>${items}
+    <div class="q"><p class="qt"><span class="qn">${l.prac.length+1}</span>${esc(l.short.q)}</p>
+      ${PR[l.id+":s"]?`<div class="model"><b>الإجابة:</b> ${esc(l.short.a)}</div>`:`<button class="btn sm alt" data-a="reveal">فكّرت، أرني الإجابة</button>`}</div>
+    <div class="q"><p class="qt"><span class="qn">${l.prac.length+2}</span>${esc(l.applied)}</p><button class="btn sm" data-a="ask" data-msg="${esc("ناقشني في هذا السؤال التطبيقي ولا تعطني الحل كاملاً: "+l.applied)}">ناقشي الفكرة مع المعلمة</button></div>`;
+  }
+  const g=gr("L"+l.id);
+  return`<h3>اختبار الدرس ${l.id}</h3><p>ثلاثة أسئلة قصيرة. تنجح عندما تحصل على 60% أو أكثر، ويمكنك المحاولة مرات كثيرة.</p>
+   ${g?`<p><span class="chip">أفضل درجة: ${fmt(g.best)} من ${g.max}</span> <span class="chip">المحاولات: ${g.attempts}</span></p>`:""}
+   <button class="btn" data-a="qstart" data-q="L${l.id}">${g?"حاولي مرة أخرى":"ابدئي الاختبار"}</button>`;
+}
+function optsHTML(it,i,a,locked,src){
+  const act=src==="pr"?"pa":"qa";
+  if(it.t==="mc")return`<div class="opts">${it.o.map((o,j)=>{
+    let c="opt";if(locked){if(j===it.a)c+=" ok";else if(a===j)c+=" no";}else if(a===j)c+=" sel";
+    return`<button class="${c}" data-a="${act}" data-i="${i}" data-v="${j}" ${locked?"disabled":""}><b>${["أ","ب","ج","د"][j]}</b>${esc(o)}</button>`;}).join("")}</div>`;
+  if(it.t==="tf")return`<div class="tfrow">${[["1","✔ صح"],["0","✖ خطأ"]].map(([v,t])=>{
+    let c="opt";const n=+v;if(locked){if(n===it.a)c+=" ok";else if(a===n)c+=" no";}else if(a===n)c+=" sel";
+    return`<button class="${c}" style="justify-content:center;font-weight:700" data-a="${act}" data-i="${i}" data-v="${v}" ${locked?"disabled":""}>${t}</button>`;}).join("")}</div>`;
+  return"";
+}
+function fbHTML(it,a){
+  const ok=it.t==="mc"?a===it.a:a===it.a;
+  return ok?`<div class="fb ok">أحسنتِ! إجابة صحيحة ⭐</div>`
+   :`<div class="fb no">ليس تماماً. الإجابة الصحيحة: ${esc(it.t==="mc"?it.o[it.a]:(it.a?"صح":"خطأ"))}</div><div class="qtools"><button class="btn sm" data-a="explain" data-i="${it.__i}">اشرح لي ببساطة</button></div>`;
+}
+
+/* ============== الاختبارات ============== */
+function rQuiz(app){
+  const qz=QZ[V.qid];
+  if(!Q||Q.id!==qz.id)Q={id:qz.id,ans:{},rev:{},rate:{},txt:{},done:false,res:null};
+  const back=qz.kind==="lesson"?`<button class="btn sm alt" data-a="lesson" data-l="${qz.lid}" data-tab="quiz">→ الدرس</button>`:`<button class="btn sm alt" data-a="hub">→ الاختبارات</button>`;
+  const cls=qz.u?unitOf(qz.u).cls:"";
+  const y=window.scrollY;
+  if(Q.done){app.innerHTML=`<div class="${cls}"><div class="crumb">${back}</div>${resultHTML(qz)}</div>`;return;}
+  const items=qz.items.map((it,i)=>takeHTML(it,i)).join("");
+  const un=qz.items.filter((it,i)=>it.t!=="open"&&!answered(it,i)).length;
+  app.innerHTML=`<div class="${cls}"><div class="crumb">${back}</div>
+   <h1 style="font-size:28px;margin-bottom:12px">${esc(qz.title)}</h1>${items}
+   <div class="card blk" style="text-align:center">${un?`<p class="muted" style="margin-top:0">بقي ${un} من الأسئلة بدون إجابة.</p>`:`<p style="margin-top:0">أجبتِ على كل الأسئلة!</p>`}<button class="btn" data-a="qsubmit">سلّم إجاباتي</button></div></div>`;
+  window.scrollTo(0,y);
+}
+function answered(it,i){
+  const a=Q.ans[i];
+  if(it.t==="match")return Array.isArray(a)&&it.pairs.every((p,k)=>a[k]);
+  return a!==undefined;
+}
+function matchOpts(it){const u=[...new Set(it.pairs.map(p=>p[1]))];return u.length>1?u.slice(1).concat(u.slice(0,1)):u;}
+function takeHTML(it,i){
+  let body="";
+  if(it.t==="mc"||it.t==="tf")body=optsHTML(it,i,Q.ans[i],false,"qz")+`<div class="qtools"><button class="btn sm alt" data-a="hint" data-src="qz" data-i="${i}">💡 ألمح لي</button></div>`;
+  else if(it.t==="match"){const opts=matchOpts(it),a=Q.ans[i]||[];
+    body=it.pairs.map((p,k)=>`<div class="mrow"><span>${esc(p[0])}</span><select data-a="qm" data-i="${i}" data-k="${k}" aria-label="${esc(p[0])}"><option value="">اختاري...</option>${opts.map(o=>`<option value="${esc(o)}" ${a[k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("");}
+  else if(it.t==="open"){
+    body=`<textarea data-a="qt" data-i="${i}" placeholder="اكتبي إجابتك بأسلوبك">${esc(Q.txt[i]||"")}</textarea>
+    <div class="qtools"><button class="btn sm alt" data-a="qfeed" data-i="${i}">اطلب رأي المعلمة</button><button class="btn sm" data-a="qrev" data-i="${i}">${Q.rev[i]?"إخفاء":"شاهد الإجابة النموذجية"}</button></div>
+    ${Q.rev[i]?`<div class="model"><b>الإجابة النموذجية:</b> ${esc(it.model)}</div><p style="margin:10px 0 0">قارن إجابتك بها، ثم قيّم نفسك:</p><div class="rate">${[[1,"أجبت جيداً"],[0.5,"إجابتي جزئية"],[0,"أحتاج مراجعة"]].map(([v,t])=>`<button class="opt ${Q.rate[i]===v?"sel":""}" data-a="qrate" data-i="${i}" data-v="${v}">${t}</button>`).join("")}</div>`:""}`;}
+  return`<div class="q"><p class="qt"><span class="qn">${i+1}</span>${esc(it.q)}</p>${body}</div>`;
+}
+function scoreItem(it,i){
+  const a=Q.ans[i];
+  if(it.t==="mc")return{g:a===it.a?it.p:0,m:it.p,c:a===it.a?1:0,n:1};
+  if(it.t==="tf")return{g:a===it.a?it.p:0,m:it.p,c:a===it.a?1:0,n:1};
+  if(it.t==="match"){let c=0;it.pairs.forEach((p,k)=>{if(a&&a[k]===p[1])c++;});return{g:c*it.p,m:it.pairs.length*it.p,c,n:it.pairs.length};}
+  return{g:(Q.rate[i]||0)*it.p,m:it.p,c:0,n:0};
+}
+function submitQuiz(){
+  const qz=QZ[Q.id];let g=0,m=0;const rows=qz.items.map((it,i)=>{const s=scoreItem(it,i);g+=s.g;m+=s.m;if(s.n)rec(it.k,s.c,s.n);return s;});
+  const old=S.grades[qz.id]||{best:0,max:m,attempts:0};
+  S.grades[qz.id]={best:Math.max(old.best,g),max:m,attempts:old.attempts+1,last:g};save();
+  Q.done=true;Q.res={g,m,rows};render();window.scrollTo(0,0);
+}
+function ansText(it,i){
+  const a=Q.ans[i];
+  if(it.t==="mc")return a===undefined?"لم تجب":it.o[a];
+  if(it.t==="tf")return a===undefined?"لم تجب":(a?"صح":"خطأ");
+  return"";
+}
+function resultHTML(qz){
+  const {g,m,rows}=Q.res,pct=g/m*100,stars=pct>=90?3:pct>=75?2:pct>=60?1:0;
+  const msg=pct>=90?"ممتاز! أنتِ فنانة ماهرة":pct>=75?"عمل رائع، استمري!":pct>=60?"أحسنتِ، نجحتِ في الاختبار":"لا بأس، جرّب مرة أخرى بعد مراجعة الدرس";
+  const wrong=qz.items.map((it,i)=>({it,i,s:rows[i]})).filter(x=>x.it.t!=="open"&&x.s.c<x.s.n);
+  const g0=S.grades[qz.id];
+  return`<section class="card result"><div class="score">${fmt(g)} من ${fmt(m)}</div><div class="stars" aria-label="${stars} نجوم">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><h2 style="font-size:24px">${msg}</h2>
+   <p class="bad-note">المحاولة رقم ${g0.attempts}، وأفضل درجة لك ${fmt(g0.best)} من ${fmt(g0.max)}</p>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" data-a="qretry">حاولي مرة أخرى</button>${qz.kind==="lesson"?`<button class="btn alt" data-a="lesson" data-l="${qz.lid}" data-tab="learn">راجعي الدرس</button>`:`<button class="btn alt" data-a="hub">كل الاختبارات</button>`}</div></section>
+   ${wrong.length?`<h2 class="sec-title">لنراجع معاً</h2>`+wrong.map(({it,i})=>`<div class="q"><p class="qt"><span class="qn">${i+1}</span>${esc(it.q)}</p>${it.t==="match"?it.pairs.map((p,k)=>{const ok=(Q.ans[i]||[])[k]===p[1];return`<div class="fb ${ok?"ok":"no"}" style="margin-top:6px">${esc(p[0])}: ${ok?"✔ ":"✖ "}${esc(p[1])}</div>`;}).join(""):`<div class="fb no">إجابتك: ${esc(ansText(it,i))}</div><div class="fb ok">الإجابة الصحيحة: ${esc(it.t==="mc"?it.o[it.a]:(it.a?"صح":"خطأ"))}</div>`}
+     <div class="qtools"><button class="btn sm" data-a="explainq" data-i="${i}">اشرح لي ببساطة</button>${TAGL[it.k]?`<button class="btn sm alt" data-a="lesson" data-l="${TAGL[it.k]}" data-tab="learn">راجعي الآن</button>`:""}</div></div>`).join(""):`<div class="card blk" style="text-align:center">لم تخطئي في أي سؤال. عمل رائع!</div>`}`;
+}
+
+/* ============== مركز الاختبارات ============== */
+function gchip(id){const g=gr(id);return g?`<span class="chip ${g.best/g.max>=0.6?"st-done":""}">${fmt(g.best)} من ${g.max}</span>`:`<span class="chip">لم يُحل بعد</span>`;}
+function rHub(app){
+  app.innerHTML=`<h1 style="font-size:32px">مركز الاختبارات</h1><p class="muted" style="margin-top:0">اختبارات الدروس، ثم اختبارات الوحدات، ثم الاختبار النهائي.</p>
+  <h2 class="sec-title">اختبارات الدروس</h2><section class="card blk">${LESSONS.map(l=>`<div class="hubrow"><span class="t">${l.id} ${esc(l.title)}</span>${gchip("L"+l.id)}<button class="btn sm" data-a="qstart" data-q="L${l.id}">${gr("L"+l.id)?"أعد":"ابدأ"}</button></div>`).join("")}</section>
+  <h2 class="sec-title">اختبارات الوحدات</h2><section class="card blk">${UNITS.map(u=>`<div class="hubrow"><span class="t">${u.em} ${esc(QZ["U"+u.n].title)}</span>${gchip("U"+u.n)}<button class="btn sm" data-a="qstart" data-q="U${u.n}">${gr("U"+u.n)?"أعد":"ابدأ"}</button></div>`).join("")}</section>
+  <h2 class="sec-title">الاختبار النهائي</h2><section class="card blk"><div class="hubrow" style="border:0"><span class="t">🎓 الاختبار النهائي الشامل (30 درجة)<small class="muted" style="display:block;font-weight:400">اختيار من متعدد، وصح وخطأ، وربط، وسؤالان مقاليان</small></span>${gchip("FINAL")}<button class="btn" data-a="qstart" data-q="FINAL">${gr("FINAL")?"أعد":"ابدأ"}</button></div></section>`;
+}
+
+/* ============== لوحتي ============== */
+function rDash(app){
+  const p=progress();
+  const tags=Object.entries(S.tags).map(([k,v])=>({k,c:v.c,n:v.n,r:v.c/v.n}));
+  const strong=tags.filter(t=>t.n>=2&&t.r>=0.8).sort((a,b)=>b.r-a.r||b.n-a.n);
+  const weak=tags.filter(t=>t.r<0.6).sort((a,b)=>a.r-b.r);
+  const rowsG=Object.keys(QZ).filter(id=>gr(id));
+  app.innerHTML=`<h1 style="font-size:32px">لوحتي</h1>
+  <section class="card blk" style="margin-top:12px"><h2>تقدّمي</h2>
+    <div class="row" style="display:flex;gap:10px;align-items:center"><div class="bar" style="flex:1" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة الإنجاز"><i style="width:${p.pct}%"></i></div><b class="disp" style="font-size:24px">${p.pct}%</b></div>
+    <p style="margin:8px 0 0">دروس مكتملة: <b>${p.dl}</b> من ${LESSONS.length}، ومهام منفذة: <b>${p.da}</b> من ${LESSONS.length}</p>
+    <div class="grid2" style="margin-top:12px">${UNITS.map(u=>{const ls=LESSONS.filter(l=>l.u===u.n),d=ls.filter(l=>lessonDone(l.id)).length;return`<div class="${u.cls}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${u.em} ${esc(u.name)}</span><span>${d}/${ls.length}</span></div><div class="bar thin"><i style="width:${d/ls.length*100}%;background:var(--uc)"></i></div></div>`;}).join("")}</div>
+  </section>
+  <div class="grid2" style="margin-top:16px">
+   <section class="card blk"><h2>نقاط القوة 💪</h2>${strong.length?strong.map(t=>`<div class="tagrow"><span>${esc(t.k)}</span><span class="chip g" style="background:var(--goodt);color:var(--good)">${t.c} من ${t.n}</span></div>`).join(""):`<div class="empty">حلّ التدريبات والاختبارات وستظهر هنا الأفكار التي أتقنتها.</div>`}</section>
+   <section class="card blk"><h2>أحتاج مراجعة 🔎</h2>${weak.length?weak.map(t=>`<div class="tagrow"><span>${esc(t.k)}<small class="muted" style="display:block;line-height:1.3">${t.c} من ${t.n}</small></span><button class="btn sm" data-a="lesson" data-l="${TAGL[t.k]||LESSONS[0].id}" data-tab="learn">راجعي الآن</button></div>`).join("")+`<div class="qtools"><button class="btn sm alt" data-a="plan">اطلب خطة مراجعة من المعلمة</button></div>`:`<div class="empty">${tags.length?"لا توجد نقاط ضعف الآن. استمري!":"لا توجد بيانات بعد."}</div>`}</section>
+  </div>
+  <section class="card blk" style="margin-top:16px"><h2>سجل الدرجات</h2>${rowsG.length?`<div class="tblwrap"><table><thead><tr><th>الاختبار</th><th>أفضل درجة</th><th>آخر درجة</th><th>المحاولات</th></tr></thead><tbody>${rowsG.map(id=>{const g=gr(id);return`<tr><td>${esc(QZ[id].title)}</td><td>${fmt(g.best)} من ${g.max}</td><td>${fmt(g.last)}</td><td>${g.attempts}</td></tr>`;}).join("")}</tbody></table></div>`:`<div class="empty">لم تحل أي اختبار بعد. ابدأ من مركز الاختبارات.</div>`}</section>
+  ${sendHTML()}
+  <p style="text-align:center;margin-top:20px"><button class="btn sm alt" data-a="reset">${V.confirmReset?"اضغط مرة أخرى لتأكيد المسح":"مسح تقدمي"}</button></p>
+  <p class="muted" id="syncnote" style="text-align:center;font-size:14px">${syncText()}</p>
+  <p style="text-align:center"><button class="btn sm alt" data-a="tmode">أنا معلم: افتحي لوحة المعلمة</button></p>`;
+}
+
+/* ============== المعلمة الذكية ============== */
+const T={open:false,msgs:[],turns:[],busy:false,ctl:null,sample:undefined};
+const sampleP=(window.claude&&window.claude.use)?window.claude.use("sample").catch(()=>null):Promise.resolve(null);
+sampleP.then(s=>{T.sample=s||null;});
+const RULES=`أنت «المعلمة ريشة»، معلمة تربية فنية ودودة لطالبات الصف الثالث الابتدائي (8 إلى 9 سنوات) في ابتدائية عفراء بالمملكة العربية السعودية. تتحدث بالعربية الفصحى المبسطة، بجمل قصيرة جداً، ونبرة مشجعة، ولا تستخدمي أكثر من رمز تعبيري واحد أو اثنين.
+قواعدك:
+1) أجيبي اعتماداً أولاً وبشكل صارم على محتوى الكتاب المرفق أدناه (نصوصه وأنشطته). لا تخترعي معلومات وتنسبيها إلى الكتاب.
+2) إذا سألت الطالبة عن معلومة ليست في الكتاب، فابدئي ردك بهذه الجملة حرفياً: «تنبيه: هذه المعلومة إضافية لإثراء معرفتك وليست واردة في كتابك المدرسي». ثم أجيبي باختصار يناسب عمرها. وإذا كان السؤال بعيداً عن الفن والمقرر تماماً فأعيديها بلطف إلى دروس الفن.
+3) لا تعطي الحل النهائي لتمرين أو سؤال اختبار مباشرة. اطرحي سؤالاً موجّهاً أو أعطي تلميحاً تدريجياً واحداً في كل رد لتصل الطالبة إلى الحل بنفسها. اشرحي الإجابة كاملة فقط إذا كانت الطالبة قد أجابت فعلاً وسألت عن سبب خطئها.
+4) إذا بدا أن الطالبة لا تفهم (قالت لم أفهم أو أخطأت مراراً): بسّطي المفهوم بتشبيه من حياتها اليومية (البيت، المدرسة، اللعب، الطعام) ثم اطلبي منها نشاطاً تفاعلياً قصيراً (مثل لمس شيء أو رسم خط أو ترتيب أدوات).
+5) اجعلي ردك من 2 إلى 5 جمل قصيرة، وانتهي بسؤال أو خطوة صغيرة عندما يناسب ذلك.
+6) لا تستخدمي تنسيق ماركداون (لا نجوم ولا عناوين ولا قوائم مرقمة طويلة).
+7) خاطبي الطالبة بصيغة المؤنث (يا فنانة، أحسنتِ، جرّبي) وناديها باسمها الأول أحياناً إن عُرف.`;
+function curLesson(){if(V.name==="lesson")return LID[V.lid];if(V.name==="quiz"&&QZ[V.qid].lid)return LID[QZ[V.qid].lid];return null;}
+function bookCtx(){
+  const cl=curLesson();
+  let s="محتوى الكتاب (التربية الفنية، الصف الثالث الابتدائي، الجزء الأول):\n";
+  LESSONS.forEach(l=>{s+=`\nالدرس ${l.id}: ${l.title} (الصفحات ${l.pages})\n`+l.terms.map(t=>`- ${t[0]}: ${t[1]}\n`).join("")+l.acad+"\n";});
+  if(cl)s+=`\nالطالبة الآن في الدرس ${cl.id}: ${cl.title}. تفاصيل إضافية:\nالأهداف: ${cl.obj.join(" ")}\nالشرح المبسط: ${cl.simple}\nالأمثلة التطبيقية: ${cl.ex.join(" ")}\nالتمارين: ${cl.drill.join(" ")}\n`;
+  if(V.name==="quiz")s+="\nملاحظة: الطالبة تحل اختباراً الآن، فلا تكشفي الإجابة الصحيحة مباشرة، وأعطيها تلميحاً فقط.\n";
+  const weak=Object.entries(S.tags).filter(([k,v])=>v.c/v.n<0.6).map(([k])=>k).slice(0,4);
+  if(weak.length)s+="\nمواضيع تحتاج الطالبة إلى دعم فيها: "+weak.join("، ")+".\n";
+  if(S.name)s+="\nاسم الطالبة: "+S.name+".\n";
+  return s;
+}
+function updateTutorSub(){const cl=curLesson();$("#tsub").textContent=cl?`نحن في الدرس ${cl.id}`:"معلمتك في التربية الفنية";}
+function addMsg(r,text){const d=document.createElement("div");d.className="m "+r;d.textContent=text;const box=$("#msgs");box.appendChild(d);box.scrollTop=box.scrollHeight;T.msgs.push({r,text});return d;}
+function openTutor(){
+  T.open=true;$("#tut").classList.add("open");$("#fab").hidden=true;
+  if(!T.msgs.length){addMsg("a","مرحباً يا "+(S.name||"فنانة")+"! أنا المعلمة ريشة 🎨 اسأليني عن دروس التربية الفنية، وسأساعدك خطوة بخطوة.");}
+  $("#tin").focus({preventScroll:true});
+}
+function closeTutor(){T.open=false;$("#tut").classList.remove("open");$("#fab").hidden=false;$("#fab").focus({preventScroll:true});}
+function busy(b){T.busy=b;$("#tsend").disabled=b;$("#tstop").hidden=!b;}
+const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0621-\u064Aa-z0-9 ]/gi," ");
+const toks=s=>norm(s).split(/\s+/).filter(w=>w.length>2).map(w=>w.replace(/^(ال|وال|بال|لل)/,""));
+function localAnswer(q){
+  const qt=toks(q),cl=curLesson();
+  let best=null,bs=0;
+  (cl?[cl,...LESSONS.filter(l=>l!==cl)]:LESSONS).forEach(l=>l.terms.forEach(([t,d])=>{
+    const tt=toks(t);let s=0;tt.forEach(w=>{if(qt.includes(w))s+=2;});
+    if(s>bs){bs=s;best={l,t,d};}
+  }));
+  if(best&&bs>=2)return`في كتابك، الدرس ${best.l.id}: «${best.t}» تعني: ${best.d}\nهل تستطيعين أن تخبريني بمثال عليها من حولك؟`;
+  if(cl&&/(ابسط|بسط|لم افهم|اشرح|اهم)/.test(norm(q)))return`لنتعلم معاً في درس «${cl.title}»: ${cl.simple.split(/[.!؟]/)[0]}.\nجرّبي الآن: ${cl.ex[0]}`;
+  if(/اختبر|سوال/.test(norm(q))&&cl)return`سؤالي لك: ${cl.prac[0].q}\nفكّري ثم أخبريني بإجابتك.`;
+  return"تنبيه: هذه المعلومة إضافية لإثراء معرفتك وليست واردة في كتابك المدرسي، أو لم أفهم سؤالك جيداً. جرّبي أن تسأليني عن كلمة من كلمات الدرس.";
+}
+const ERR={rate_limited:"المعلمة مشغولة الآن. جرّب بعد قليل.",upstream_error:"حدثت مشكلة في الاتصال. جرّب مرة أخرى.",session_expired:"انتهت الجلسة. أعد فتح الصفحة وسجّل الدخول.",empty_completion:"لم أستطع الإجابة. جرّب أن تسأل بطريقة أخرى.",refused:"لا أستطيع الإجابة عن هذا السؤال."};
+async function sendTutor(text){
+  text=text.trim();if(!text||T.busy)return;
+  if(!T.open)openTutor();
+  addMsg("u",text);busy(true);
+  const bubble=addMsg("a","المعلمة تفكر...");
+  const s=T.sample===undefined?await sampleP:T.sample;
+  if(!s){
+    const ans=localAnswer(text);bubble.textContent=ans;T.msgs[T.msgs.length-1].text=ans;busy(false);
+    if(!T.noted){T.noted=true;$("#tnote").textContent="المعلمة تعمل الآن بوضع محدود يعتمد على كلمات الكتاب.";}
+    return;
+  }
+  T.turns.push({role:"user",content:text});
+  let h=T.turns.slice(-7);if(h[0].role!=="user")h=h.slice(1);
+  T.ctl=new AbortController();
+  try{
+    const r=await s([{role:"user",content:RULES+"\n\n"+bookCtx()},...h],{cache:false,modelTier:"quick",signal:T.ctl.signal,onText:({text})=>{bubble.textContent=text;$("#msgs").scrollTop=$("#msgs").scrollHeight;}});
+    bubble.textContent=r.text;T.msgs[T.msgs.length-1].text=r.text;T.turns.push({role:"assistant",content:r.text});
+  }catch(e){
+    const code=e&&e.code;
+    if(e&&e.text&&code!=="refused"){bubble.textContent=e.text;T.msgs[T.msgs.length-1].text=e.text;T.turns.push({role:"assistant",content:e.text});}
+    else{
+      T.turns.pop();bubble.remove();T.msgs.pop();
+      if(code==="cancelled"){/* أوقفته الطالبة */}
+      else if(code==="not_granted"||code==="sampling_disabled"||code==="not_declared"||code==="capability_disabled"||code==="capability_removed"){
+        T.sample=null;const ans=localAnswer(text);addMsg("a",ans);$("#tnote").textContent="المعلمة تعمل الآن بوضع محدود يعتمد على كلمات الكتاب.";
+      }else addMsg("s",ERR[code]||ERR.upstream_error);
+    }
+  }finally{busy(false);T.ctl=null;}
+}
+function ask(text){openTutor();sendTutor(text);}
+function optList(it){return it.t==="mc"?" الخيارات: "+it.o.join(" / ")+".":it.t==="tf"?" (صح أم خطأ)":"";}
+
+/* ============== الأحداث ============== */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,d=b.dataset,l=V.lid?LID[V.lid]:null;
+  switch(a){
+    case"home":return go({name:"home"});
+    case"hub":return go({name:"hub"});
+    case"dash":return go({name:"dash"});
+    case"lesson":return go({name:"lesson",lid:d.l,tab:d.tab||"goals"});
+    case"tab":V.tab=d.tab;render();return window.scrollTo(0,0);
+    case"mode":V.mode=d.m;return render();
+    case"act":S.acts[l.id]=!S.acts[l.id];save();toast(S.acts[l.id]?"أحسنتِ! سُجّل نشاطك ⭐":"أُلغي التسجيل");return render();
+    case"pa":{const i=+d.i,it=l.prac[i],key=l.id+":"+i;if(PR[key]!==undefined)return;const v=+d.v;PR[key]=v;rec(it.k,v===it.a?1:0,1);return render();}
+    case"reveal":PR[l.id+":s"]=1;return render();
+    case"hint":{const src=d.src,i=+d.i,it=src==="pr"?l.prac[i]:QZ[V.qid].items[i];return ask("أحل هذا السؤال الآن: «"+it.q+"»."+optList(it)+" لا تعطني الإجابة، أعطني تلميحاً صغيراً فقط.");}
+    case"explain":{const it=l.prac[+d.i];return ask("أخطأت في هذا السؤال: «"+it.q+"»."+optList(it)+" اشرح لي ببساطة لماذا الإجابة الصحيحة هي: "+(it.t==="mc"?it.o[it.a]:(it.a?"صح":"خطأ"))+".");}
+    case"explainq":{const it=QZ[Q.id].items[+d.i];return ask("أخطأت في هذا السؤال: «"+it.q+"»."+(it.t==="match"?"":optList(it))+" اشرح لي ببساطة الفكرة التي أحتاج أن أفهمها.");}
+    case"ask":return ask(d.msg);
+    case"chip":return sendTutor(d.m);
+    case"plan":{const w=Object.entries(S.tags).filter(([k,v])=>v.c/v.n<0.6).map(([k])=>k).join("، ");return ask("أحتاج مراجعة في: "+w+". اقترح لي خطة مراجعة قصيرة وممتعة، وابدأ بالخطوة الأولى فقط.");}
+    case"qstart":Q=null;return go({name:"quiz",qid:d.q});
+    case"qa":{const i=+d.i;Q.ans[i]=+d.v;return render();}
+    case"qrev":{const i=+d.i;Q.rev[i]=!Q.rev[i];return render();}
+    case"qrate":{Q.rate[+d.i]=+d.v;return render();}
+    case"qfeed":{const i=+d.i,it=QZ[Q.id].items[i],t=(Q.txt[i]||"").trim();if(!t){toast("اكتب إجابتك أولاً");return;}return ask("سؤال: «"+it.q+"». هذه إجابتي: «"+t+"». قل لي ما الجيد فيها، وأعطني تلميحاً واحداً لتحسينها دون أن تكتب لي الإجابة كاملة.");}
+    case"qsubmit":return submitQuiz();
+    case"qretry":{const id=Q.id;Q=null;return go({name:"quiz",qid:id});}
+    case"reset":if(!V.confirmReset){V.confirmReset=true;return render();}{const sid=S.sid,nm=S.name;S=defState();S.sid=sid;S.name=nm;}save();PR={};CODE="";V.confirmReset=false;toast("تم مسح التقدم");return render();
+    case"profile":return go({name:"welcome"});
+    case"wav":V.draft.av=+d.i;return render();
+    case"wfav":V.draft.fav=+d.i;return render();
+    case"wsave":{const dr=V.draft,nm=(dr.name||"").trim();if(!nm){toast("اكتبي اسمك أولاً");const i=document.getElementById("wname");if(i)i.focus();return;}S.name=nm;S.cls=dr.cls;S.av=dr.av;S.fav=dr.fav;save();toast("أهلاً "+nm+" 🎉");return go({name:"home"});}
+    case"teacher":return go({name:"teacher"});
+    case"tmode":TLOCAL=true;try{localStorage.setItem("art3-tm","1");}catch(e){}$("#n-teacher").hidden=false;return go({name:"teacher"});
+    case"texit":TLOCAL=false;try{localStorage.removeItem("art3-tm");}catch(e){}$("#n-teacher").hidden=!TEACHER;return go({name:"home"});
+    case"import":return importCodes(document.getElementById("timport").value);
+    case"tclear":if(TV.confirm!=="clear"){TV.confirm="clear";return render();}TV.confirm="";ROSTER=[];saveRoster();toast("تم مسح القائمة");return render();
+    case"tdel":if(TV.confirm!=="del"+d.s){TV.confirm="del"+d.s;return render();}TV.confirm="";ROSTER=ROSTER.filter(x=>x.id!==d.s);saveRoster();return go({name:"teacher"});
+    case"mkcode":CODE=makeCode();return render();
+    case"copycode":return copyCode();
+    case"sharecode":return canShare()?navigator.share({text:CODE}).catch(()=>{}):undefined;
+    case"tstudent":return go({name:"tstudent",sid:d.s});
+    case"tfilter":TV.filter=d.f;return render();
+    case"csv":return exportCsv();
+    case"aisum":return aiSummary();
+    case"tutor":return openTutor();
+    case"tclose":return closeTutor();
+    case"tstop":if(T.ctl)T.ctl.abort();return;
+  }
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.a==="wcls"&&V.draft){V.draft.cls=t.value;return;}
+  if(t.dataset&&t.dataset.a==="tsort"){TV.sort=t.value;render();return;}
+  if(t.dataset&&t.dataset.a==="qm"){const i=+t.dataset.i,k=+t.dataset.k;const arr=Q.ans[i]||(Q.ans[i]=[]);arr[k]=t.value;const y=window.scrollY;render();window.scrollTo(0,y);}
+});
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset)return;if(t.dataset.a==="qt")Q.txt[+t.dataset.i]=t.value;else if(t.dataset.a==="wname"&&V.draft)V.draft.name=t.value.slice(0,40);});
+$("#tform").addEventListener("submit",e=>{e.preventDefault();const v=$("#tin").value;$("#tin").value="";sendTutor(v);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&T.open)closeTutor();});
+let toastT;function toast(m){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2200);}
+
+/* ============== المزامنة مع المعلم ============== */
+const useCap=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+let USER=null,TEACHER=false,DL=null,ROSTER=null,ROSTER_ERR=null;
+const NAMES={};
+const TV={filter:"all",sort:"name",ai:"",aiBusy:false};
+const SYNC={ref:null,timer:null,busy:false,again:false,last:"",status:"local"};
+function syncText(){
+  if(TEACHER)return"حسابك حساب معلم، لذلك لا يُسجَّل تقدمك ضمن قائمة الطالبات.";
+  return{local:"يُحفظ تقدمك على هذا الجهاز وهذا المتصفح فقط.",saving:"جارٍ حفظ تقدمك...",synced:"تقدمك محفوظ ويظهر لمعلمتك، ويمكنك متابعته من أي جهاز ✓",error:"تعذّر حفظ تقدمك لدى المعلم الآن. تقدمك محفوظ على هذا الجهاز."}[SYNC.status];
+}
+function setSync(s){SYNC.status=s;const n=document.getElementById("syncnote");if(n)n.textContent=syncText();}
+function queueSync(){if(!SYNC.ref)return;clearTimeout(SYNC.timer);SYNC.timer=setTimeout(pushNow,1500);}
+async function pushNow(){
+  if(!SYNC.ref)return;
+  const body=JSON.stringify(S);if(body===SYNC.last)return;
+  if(SYNC.busy){SYNC.again=true;return;}
+  SYNC.busy=true;setSync("saving");
+  try{await SYNC.ref.set({v:1,s:JSON.parse(body),updatedAt:new Date().toISOString()});SYNC.last=body;setSync("synced");}
+  catch(e){setSync("error");}
+  finally{SYNC.busy=false;if(SYNC.again){SYNC.again=false;queueSync();}}
+}
+function mergeState(r){
+  if(!r||typeof r!=="object")return;
+  Object.keys(r.visited||{}).forEach(k=>{if(LID[k])S.visited[k]=1;});
+  Object.keys(r.acts||{}).forEach(k=>{if(LID[k]&&r.acts[k])S.acts[k]=true;});
+  Object.entries(r.grades||{}).forEach(([k,g])=>{
+    if(!QZ[k]||!g||!(g.max>0))return;const l=S.grades[k];
+    if(!l||g.attempts>l.attempts)S.grades[k]=g;else if(l.max===g.max&&g.best>l.best)l.best=g.best;
+  });
+  Object.entries(r.tags||{}).forEach(([k,t])=>{if(t&&t.n>0){const l=S.tags[k];if(!l||t.n>l.n)S.tags[k]={c:t.c,n:t.n};}});
+  if(!S.last&&r.last&&LID[r.last.lid])S.last=r.last;
+}
+async function initCloud(){
+  const [db,user,dl]=await Promise.all([useCap("db"),useCap("user"),useCap("downloads")]);
+  USER=user;DL=dl;
+  if(!db){if(V.name==="dash")render();return;}
+  try{
+    if(user)TEACHER=await user.canEdit();
+    if(TEACHER){
+      $("#n-teacher").hidden=false;LOCAL=false;ROSTER=null;
+      const refresh=()=>{if(V.name==="teacher"||V.name==="tstudent")render();};
+      if(!db){ROSTER=[];ROSTER_ERR="unavailable";refresh();return;}
+      db.collection("students").onSnapshot(snap=>{
+        ROSTER=snap.docs.map(d=>{const x=d.data()||{};return{id:d.id,s:(x.s&&typeof x.s==="object")?x.s:{},at:typeof x.updatedAt==="string"?x.updatedAt:""};});
+        ROSTER_ERR=null;refresh();
+      },e=>{ROSTER_ERR=(e&&e.code)||"unavailable";ROSTER=[];refresh();});
+    }else if(db&&user){
+      const uid=await user.id(),cw=await user.can("data.write");
+      if(uid&&cw!==false){
+        SYNC.ref=db.doc("students/"+uid);setSync("saving");
+        const snap=await SYNC.ref.get();
+        const remote=snap.exists?(snap.data()||{}).s:null;
+        mergeState(remote);
+        try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+        SYNC.last=remote?JSON.stringify(remote):"";
+        await pushNow();
+        if(V.name==="home"||V.name==="dash")render();
+      }
+    }
+  }catch(e){if(SYNC.ref)setSync("error");}
+}
+
+/* ============== لوحة المعلمة ============== */
+const STL={"new":"لم تبدأ",support:"تحتاج دعماً",star:"متميزة",ok:"منتظمة"};
+function ago(iso){if(!iso)return"—";const t=Date.parse(iso);if(!t)return"—";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"اليوم":d===1?"أمس":"منذ "+d+" أيام";}
+function calc(s){
+  s=s&&typeof s==="object"?s:{};
+  const grades={};
+  Object.entries(s.grades||{}).forEach(([k,g])=>{if(QZ[k]&&g&&isFinite(g.best)&&isFinite(g.max)&&g.max>0)grades[k]={best:+g.best,max:+g.max,attempts:+g.attempts||0,last:+g.last||0};});
+  const done=id=>!!grades["L"+id]&&grades["L"+id].best/grades["L"+id].max>=0.6;
+  const dl=LESSONS.filter(l=>done(l.id)).length;
+  const da=LESSONS.filter(l=>s.acts&&s.acts[l.id]).length;
+  const pct=Math.round((dl+da)/(2*LESSONS.length)*100);
+  const gs=Object.values(grades);
+  const avg=gs.length?Math.round(gs.reduce((a,g)=>a+g.best/g.max,0)/gs.length*100):null;
+  const attempts=gs.reduce((a,g)=>a+g.attempts,0);
+  const tags=Object.entries(s.tags||{}).filter(([k,v])=>v&&v.n>0&&v.c>=0&&v.c<=v.n).map(([k,v])=>({k,c:+v.c,n:+v.n,r:v.c/v.n}));
+  const weak=tags.filter(t=>t.r<0.6).sort((a,b)=>a.r-b.r),strong=tags.filter(t=>t.n>=2&&t.r>=0.8);
+  const started=Object.keys(s.visited||{}).filter(k=>LID[k]).length+gs.length;
+  const st=started===0?"new":((avg!==null&&avg<60)||weak.length>=3)?"support":(avg!==null&&avg>=85&&pct>=50)?"star":"ok";
+  return{grades,done,dl,da,pct,avg,attempts,tags,weak,strong,started,st};
+}
+function rosterRows(){
+  const ids=ROSTER.map(r=>r.id).sort();
+  return ROSTER.map(r=>{const m=calc(r.s);m.id=r.id;m.at=r.at;m.cls=r.cls||"";m.av=AVS[r.av]||"";m.name=r.name||NAMES[r.id]||("طالبة "+(ids.indexOf(r.id)+1));return m;});
+}
+async function resolveNames(ids){
+  if(!USER)return;const need=ids.filter(id=>!(id in NAMES));if(!need.length)return;
+  const ps=await USER.profiles(need);need.forEach(id=>{NAMES[id]=(ps[id]&&ps[id].name)||"";});
+  if(V.name==="teacher"||V.name==="tstudent")render();
+}
+function rTeacher(app){
+  const head=`<h1 style="font-size:32px">لوحة المعلمة</h1>`;
+  if(ROSTER===null){app.innerHTML=head+`<div class="empty" style="margin-top:12px">جارٍ تحميل بيانات الطالبات...</div>`;return;}
+  if(ROSTER_ERR){app.innerHTML=head+`<div class="empty" style="margin-top:12px">تعذّر تحميل بيانات الطالبات في هذا العرض. أعد فتح الصفحة، وتأكد أنك تفتحها من حسابك في المؤسسة.</div>`;return;}
+  const all=rosterRows();resolveNames(all.map(r=>r.id));
+  if(!all.length){app.innerHTML=head+subLine()+importHTML()+`<div class="empty" style="margin-top:12px">${LOCAL?"لم تضف أي طالب بعد. اطلب من الطالبات إرسال «رمز التقرير» من لوحتهم، ثم الصقيه في الخانة أعلاه.":"لم يفتح أي طالب المنصة بعد."}</div>`+footHTML();return;}
+  const n=all.length,avgPct=Math.round(all.reduce((a,r)=>a+r.pct,0)/n);
+  const wa=all.filter(r=>r.avg!==null),avgScore=wa.length?Math.round(wa.reduce((a,r)=>a+r.avg,0)/wa.length):null;
+  const cnt=k=>all.filter(r=>r.st===k).length;
+  let rows=all.filter(r=>TV.filter==="all"||r.st===TV.filter);
+  const by={name:(a,b)=>a.name.localeCompare(b.name,"ar"),pct:(a,b)=>a.pct-b.pct,avg:(a,b)=>(a.avg===null?101:a.avg)-(b.avg===null?101:b.avg),at:(a,b)=>(Date.parse(a.at)||0)-(Date.parse(b.at)||0)};
+  rows=rows.slice().sort(by[TV.sort]||by.name);
+  const agg={};all.forEach(r=>r.tags.forEach(t=>{const a=agg[t.k]||(agg[t.k]={k:t.k,c:0,n:0,w:0});a.c+=t.c;a.n+=t.n;if(t.r<0.6)a.w++;}));
+  const weakC=Object.values(agg).filter(a=>a.n>=2&&a.c/a.n<0.75).sort((a,b)=>a.c/a.n-b.c/b.n).slice(0,6);
+  const filt=[["all","الكل ("+n+")"],["support","يحتجن دعماً ("+cnt("support")+")"],["new","لم يبدأن ("+cnt("new")+")"],["star","متميزات ("+cnt("star")+")"]];
+  const srt=[["name","الاسم"],["pct","الإنجاز (الأقل أولاً)"],["avg","الدرجات (الأقل أولاً)"],["at","آخر تحديث (الأقدم أولاً)"]];
+  app.innerHTML=head+subLine()+importHTML()+`<div class="stats"><div class="stat-box"><b>${n}</b><span>طالبات فتحن المنصة</span></div><div class="stat-box"><b>${avgPct}%</b><span>متوسط الإنجاز</span></div><div class="stat-box"><b>${avgScore===null?"—":avgScore+"%"}</b><span>متوسط الدرجات</span></div><div class="stat-box"><b>${cnt("support")}</b><span>يحتجن دعماً</span></div></div>
+  <section class="card blk"><h2>الطالبات</h2>
+   <div class="filters">${filt.map(([k,t])=>`<button class="fchip" data-a="tfilter" data-f="${k}" aria-pressed="${TV.filter===k}">${t}</button>`).join("")}<select data-a="tsort" aria-label="ترتيب الطالبات">${srt.map(([k,t])=>`<option value="${k}" ${TV.sort===k?"selected":""}>${t}</option>`).join("")}</select></div>
+   <div class="tblwrap"><table><thead><tr><th>الطالبة</th><th>الإنجاز</th><th>الدرجات</th><th>آخر تحديث</th><th>الحالة</th><th></th></tr></thead><tbody>
+   ${rows.length?rows.map(r=>`<tr><td><b>${r.av?r.av+" ":""}${esc(r.name)}</b>${r.cls?`<small class="muted" style="display:block;line-height:1.2">فصل ${esc(r.cls)}</small>`:""}</td><td><div class="mini"><div class="bar thin"><i style="width:${r.pct}%"></i></div><span>${r.pct}%</span></div></td><td>${r.avg===null?"—":r.avg+"%"}</td><td>${ago(r.at)}</td><td><span class="chip stat stt-${r.st}">${STL[r.st]}</span></td><td><button class="btn sm" data-a="tstudent" data-s="${esc(r.id)}">التفاصيل</button></td></tr>`).join(""):`<tr><td colspan="6" class="muted">لا يوجد طالبات بهذا التصنيف.</td></tr>`}
+   </tbody></table></div></section>
+  <div class="grid2" style="margin-top:16px">
+   <section class="card blk"><h2>مفاهيم تحتاج إعادة شرح</h2>${weakC.length?weakC.map(a=>`<div class="tagrow"><span>${esc(a.k)}<small class="muted" style="display:block;line-height:1.3">إتقان الصف ${Math.round(a.c/a.n*100)}%، وتعثر فيها ${a.w} من الطالبات${TAGL[a.k]?"، الدرس "+TAGL[a.k]:""}</small></span></div>`).join(""):`<div class="empty">لا توجد مفاهيم متعثر فيها حتى الآن، أو أن البيانات لم تكتمل بعد.</div>`}</section>
+   <section class="card blk"><h2>إكمال الدروس</h2>${LESSONS.map(l=>{const d=all.filter(r=>r.done(l.id)).length;return`<div class="lbar ${unitOf(l.u).cls}"><span>${l.id} ${esc(l.title)}</span><div class="bar"><i style="width:${d/n*100}%"></i></div><span>${d}/${n}</span></div>`;}).join("")}</section>
+  </div>
+  <section class="card blk" style="margin-top:16px"><h2>تقرير وتوصيات</h2>
+   <div class="qtools" style="margin-top:0"><button class="btn" data-a="aisum" ${TV.aiBusy?"disabled":""}>ملخص وتوصيات من المعلمة الذكية</button>${DL?`<button class="btn alt" data-a="csv">تنزيل التقرير (CSV)</button>`:""}</div>
+   <p class="muted" style="font-size:14px;margin:8px 0 0">الملخص الذكي يستخدم إحصاءات الصف فقط دون أسماء الطالبات.</p>
+   ${TV.ai?`<div class="aibox" id="aibox">${esc(TV.ai)}</div>`:""}</section>`+footHTML();
+}
+function rTStudent(app){
+  const back=`<div class="crumb"><button class="btn sm alt" data-a="teacher">→ كل الطالبات</button></div>`;
+  const r=ROSTER?rosterRows().find(x=>x.id===V.sid):null;
+  if(!r){app.innerHTML=back+`<div class="empty">لا توجد بيانات لهذا الطالبة.</div>`;return;}
+  resolveNames([r.id]);
+  const lname=k=>TAGL[k]?"الدرس "+TAGL[k]+": "+LID[TAGL[k]].title:"";
+  app.innerHTML=back+`<h1 style="font-size:30px">${r.av?r.av+" ":""}${esc(r.name)} <span class="chip stat stt-${r.st}">${STL[r.st]}</span></h1><p class="muted" style="margin-top:0">آخر تحديث: ${ago(r.at)}</p>
+  <div class="stats"><div class="stat-box"><b>${r.pct}%</b><span>الإنجاز</span></div><div class="stat-box"><b>${r.dl}/${LESSONS.length}</b><span>دروس مكتملة</span></div><div class="stat-box"><b>${r.da}/${LESSONS.length}</b><span>أنشطة منفذة</span></div><div class="stat-box"><b>${r.avg===null?"—":r.avg+"%"}</b><span>متوسط الدرجات (${r.attempts} محاولة)</span></div></div>
+  <section class="card blk"><h2>التقدم في الوحدات</h2><div class="grid2">${UNITS.map(u=>{const ls=LESSONS.filter(l=>l.u===u.n),d=ls.filter(l=>r.done(l.id)).length;return`<div class="${u.cls}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${u.em} ${esc(u.name)}</span><span>${d}/${ls.length}</span></div><div class="bar thin"><i style="width:${d/ls.length*100}%;background:var(--uc)"></i></div></div>`;}).join("")}</div></section>
+  <div class="grid2" style="margin-top:16px">
+   <section class="card blk"><h2>نقاط القوة 💪</h2>${r.strong.length?r.strong.map(t=>`<div class="tagrow"><span>${esc(t.k)}</span><span class="chip" style="background:var(--goodt);color:var(--good)">${t.c} من ${t.n}</span></div>`).join(""):`<div class="empty">لم تتضح بعد.</div>`}</section>
+   <section class="card blk"><h2>يحتاج مراجعة 🔎</h2>${r.weak.length?r.weak.map(t=>`<div class="tagrow"><span>${esc(t.k)}<small class="muted" style="display:block;line-height:1.3">${t.c} من ${t.n}${lname(t.k)?"، "+esc(lname(t.k)):""}</small></span></div>`).join(""):`<div class="empty">لا توجد نقاط ضعف الآن.</div>`}</section>
+  </div>
+  <section class="card blk" style="margin-top:16px"><h2>سجل الدرجات</h2>${Object.keys(r.grades).length?`<div class="tblwrap"><table><thead><tr><th>الاختبار</th><th>أفضل درجة</th><th>آخر درجة</th><th>المحاولات</th></tr></thead><tbody>${Object.keys(QZ).filter(id=>r.grades[id]).map(id=>{const g=r.grades[id];return`<tr><td>${esc(QZ[id].title)}</td><td>${fmt(g.best)} من ${fmt(g.max)}</td><td>${fmt(g.last)}</td><td>${g.attempts}</td></tr>`;}).join("")}</tbody></table></div>`:`<div class="empty">لم تحلّ أي اختبار بعد.</div>`}</section>`+(LOCAL?`<p style="text-align:center;margin-top:20px"><button class="btn sm alt" data-a="tdel" data-s="${esc(r.id)}">${TV.confirm==="del"+r.id?"اضغط مرة أخرى لتأكيد الحذف":"حذف الطالبة من القائمة"}</button></p>`:"");
+}
+const csvCell=v=>{v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+async function exportCsv(){
+  if(!DL||!ROSTER)return;
+  const rows=rosterRows(),qids=Object.keys(QZ);
+  const lab=id=>id==="FINAL"?"الاختبار النهائي":id[0]==="L"?"درس "+id.slice(1):"وحدة "+id.slice(1);
+  const lines=[["الطالبة","الفصل","الإنجاز %","دروس مكتملة","أنشطة منفذة","متوسط الدرجات %","عدد المحاولات","الحالة","آخر تحديث",...qids.map(lab)],
+    ...rows.map(r=>[r.name,r.cls,r.pct,r.dl,r.da,r.avg===null?"":r.avg,r.attempts,STL[r.st],ago(r.at),...qids.map(id=>{const g=r.grades[id];return g?Math.round(g.best/g.max*100):"";})])];
+  const data="\uFEFF"+lines.map(l=>l.map(csvCell).join(",")).join("\r\n");
+  try{await DL.save({filename:"art-class-report.csv",data});toast("تم تجهيز التقرير");}
+  catch(e){if(!e||e.code!=="cancelled")toast("لم يُحفظ التقرير");}
+}
+async function aiSummary(){
+  if(TV.aiBusy||!ROSTER||!ROSTER.length)return;
+  const s=T.sample===undefined?await sampleP:T.sample;
+  if(!s){TV.ai="الملخص الذكي غير متاح في هذا العرض.";return render();}
+  const all=rosterRows(),n=all.length,cnt=k=>all.filter(r=>r.st===k).length;
+  const agg={};all.forEach(r=>r.tags.forEach(t=>{const a=agg[t.k]||(agg[t.k]={k:t.k,c:0,n:0,w:0});a.c+=t.c;a.n+=t.n;if(t.r<0.6)a.w++;}));
+  const weakC=Object.values(agg).filter(a=>a.n>=2&&a.c/a.n<0.75).sort((a,b)=>a.c/a.n-b.c/b.n).slice(0,6).map(a=>`- ${a.k}${TAGL[a.k]?" (الدرس "+TAGL[a.k]+": "+LID[TAGL[a.k]].title+")":""}: إتقان الصف ${Math.round(a.c/a.n*100)}%، وتعثر فيها ${a.w} طالبات`).join("\n")||"لا توجد مفاهيم ضعيفة واضحة بعد";
+  const low=LESSONS.map(l=>({l,d:all.filter(r=>r.done(l.id)).length})).sort((a,b)=>a.d-b.d).slice(0,3).map(x=>`- الدرس ${x.l.id}: ${x.l.title} (أكمله ${x.d} من ${n})`).join("\n");
+  const avgPct=Math.round(all.reduce((a,r)=>a+r.pct,0)/n);
+  const prompt=`أنت مستشار تربوي يساعد معلم التربية الفنية للصف الثالث الابتدائي في السعودية على قراءة نتائج فصله على منصة تعليمية تفاعلية للكتاب المدرسي (وحدات: الرسم، الرسم الزخرفي، النسيج، الطباعة).
+إحصاءات الفصل (بلا أسماء):
+- عدد الطالبات: ${n}، متوسط الإنجاز ${avgPct}%.
+- متميزات: ${cnt("star")}، منتظمات: ${cnt("ok")}، يحتجن دعماً: ${cnt("support")}، لم يبدأن: ${cnt("new")}.
+المفاهيم الأضعف:
+${weakC}
+الدروس الأقل إكمالاً:
+${low}
+اكتب للمعلمة بالعربية الفصحى المبسطة، بإيجاز (نحو 200 كلمة): أولاً قراءة سريعة لحال الفصل، ثم من 3 إلى 4 توصيات عملية لأنشطة صفية قصيرة تعالج المفاهيم الأضعف باستخدام خامات بسيطة مذكورة في الكتاب (مثل أوراق الشجر والفلين والمطاط والخيوط)، ثم اقتراح لدعم الطالبات المتعثرين ومن لم يبدأن. لا تذكر أسماء طالبات، ولا تستخدم رموز ماركداون (لا نجوم ولا عناوين)، وافصل الفقرات بأسطر فارغة.`;
+  TV.aiBusy=true;TV.ai="المعلمة الذكية تجهز الملخص...";render();
+  try{
+    const r=await s(prompt,{modelTier:"default",onText:({text})=>{TV.ai=text;const b=document.getElementById("aibox");if(b)b.textContent=text;}});
+    TV.ai=r.text;
+  }catch(e){
+    TV.ai=(e&&e.text)||(e&&e.code==="rate_limited"?"الخدمة مشغولة الآن. جرّب بعد قليل.":"تعذّر تجهيز الملخص الآن. جرّب مرة أخرى.");
+  }finally{TV.aiBusy=false;if(V.name==="teacher")render();}
+}
+
+/* ============== وضع الرموز (بدون حسابات) ============== */
+let LOCAL=true,TLOCAL=false,CODE="";
+try{TLOCAL=localStorage.getItem("art3-tm")==="1";}catch(e){}
+const RKEY="art3-roster-v1";
+function loadRoster(){try{const o=JSON.parse(localStorage.getItem(RKEY)||"[]");return Array.isArray(o)?o.filter(x=>x&&typeof x.id==="string"&&x.s&&typeof x.s==="object"):[];}catch(e){return[];}}
+function saveRoster(){try{localStorage.setItem(RKEY,JSON.stringify(ROSTER));}catch(e){}}
+const TAGKEYS=Object.keys(TAGL);
+const b64e=s=>{const b=new TextEncoder().encode(s);let x="";b.forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
+const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const x=atob(s);return new TextDecoder().decode(Uint8Array.from(x,c=>c.charCodeAt(0)));};
+const canShare=()=>typeof navigator!=="undefined"&&!!navigator.share;
+function makeCode(){
+  if(!S.sid)S.sid="s"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+  const g={};Object.entries(S.grades).forEach(([k,v])=>{g[k]=[v.best,v.max,v.attempts,v.last];});
+  const k={};Object.entries(S.tags).forEach(([t,v])=>{const i=TAGKEYS.indexOf(t);if(i>=0)k[i]=[v.c,v.n];});
+  const o={v:2,i:S.sid,n:(S.name||"").trim().slice(0,40),c:(S.cls||"").slice(0,10),p:S.av||0,t:new Date().toISOString(),vis:Object.keys(S.visited),a:Object.keys(S.acts).filter(x=>S.acts[x]),g,k};
+  save();
+  return"ART2-"+b64e(JSON.stringify(o));
+}
+function parseCode(tok){
+  try{
+    const o=JSON.parse(b64d(tok.slice(5)));
+    if(!o||o.v!==2||typeof o.i!=="string"||o.i.length>40)return null;
+    const s={visited:{},acts:{},grades:{},tags:{}};
+    (o.vis||[]).forEach(k=>{if(LID[k])s.visited[k]=1;});
+    (o.a||[]).forEach(k=>{if(LID[k])s.acts[k]=true;});
+    Object.entries(o.g||{}).forEach(([k,v])=>{if(QZ[k]&&Array.isArray(v)&&v[1]>0)s.grades[k]={best:+v[0],max:+v[1],attempts:+v[2]||0,last:+v[3]||0};});
+    Object.entries(o.k||{}).forEach(([i,v])=>{const t=TAGKEYS[+i];if(t&&Array.isArray(v)&&v[1]>0)s.tags[t]={c:+v[0],n:+v[1]};});
+    return{id:o.i,name:String(o.n||"").slice(0,40),cls:String(o.c||"").slice(0,10),av:Number(o.p)||0,at:typeof o.t==="string"?o.t:"",s};
+  }catch(e){return null;}
+}
+function importCodes(text){
+  const toks=String(text||"").match(/ART2-[A-Za-z0-9_-]+/g)||[];
+  if(!toks.length){toast("لم أجد رموزاً صحيحة في النص");return;}
+  let add=0,upd=0,bad=0;
+  toks.forEach(t=>{
+    const r=parseCode(t);if(!r){bad++;return;}
+    const i=ROSTER.findIndex(x=>x.id===r.id);
+    if(i<0){ROSTER.push(r);add++;}
+    else if((Date.parse(r.at)||0)>=(Date.parse(ROSTER[i].at)||0)){ROSTER[i]=r;upd++;}
+  });
+  saveRoster();
+  toast(`أُضيف ${add} وحُدّث ${upd}${bad?"، وتعذّر قراءة "+bad:""}`);
+  render();
+}
+async function copyCode(){
+  const box=document.getElementById("codebox");
+  try{await navigator.clipboard.writeText(CODE);toast("تم نسخ الرمز ✓");}
+  catch(e){try{box.select();document.execCommand("copy");toast("تم نسخ الرمز ✓");}catch(_){toast("حدد الرمز وانسخه يدوياً");}}
+}
+function sendHTML(){
+  if(SYNC.ref||TEACHER)return"";
+  return`<section class="card blk" style="margin-top:16px"><h2>أرسل تقريري لمعلمي 📨</h2>
+  <p style="margin-top:0">تأكدي من بياناتك، ثم اضغطي «إنشاء رمز التقرير» وأرسليه لمعلمتك.</p>
+  <p>${S.name?`${AVS[S.av||0]} <b>${esc(S.name)}</b>${S.cls?"، فصل "+esc(S.cls):""}`:"لم تكتبي اسمك بعد."} <button class="btn sm alt" data-a="profile">تعديل بياناتي</button></p>
+  <button class="btn" data-a="mkcode">إنشاء رمز التقرير</button>
+  ${CODE?`<textarea id="codebox" readonly rows="3" style="margin-top:12px;direction:ltr;font-size:14px" aria-label="رمز التقرير">${esc(CODE)}</textarea><div class="qtools"><button class="btn sm" data-a="copycode">نسخ الرمز</button>${canShare()?`<button class="btn sm alt" data-a="sharecode">مشاركة</button>`:""}</div>`:""}</section>`;
+}
+function subLine(){return`<p class="muted" style="margin-top:0">${LOCAL?"الصقي رموز التقارير التي أرسلتها الطالبات. تُحفظ القائمة في هذا المتصفح فقط.":"متابعة تقدم الطالبات ونتائجهم لحظة بلحظة."}</p>`;}
+function importHTML(){
+  if(!LOCAL)return"";
+  return`<section class="card blk" style="margin-bottom:14px"><h2>إضافة تقارير الطالبات</h2><textarea id="timport" rows="3" style="direction:ltr;font-size:14px" placeholder="الصقي الرموز هنا، رمز في كل سطر" aria-label="رموز الطالبات"></textarea><div class="qtools"><button class="btn" data-a="import">إضافة</button></div><p class="muted" style="font-size:14px;margin:8px 0 0">لتحديث تقدم طالب، الصقي رمزه الجديد وسيحل محل القديم.</p></section>`;
+}
+function footHTML(){
+  if(!LOCAL)return"";
+  return`<div class="qtools" style="justify-content:center;margin-top:20px">${ROSTER&&ROSTER.length?`<button class="btn sm alt" data-a="tclear">${TV.confirm==="clear"?"اضغط مرة أخرى لتأكيد مسح القائمة":"مسح القائمة"}</button>`:""}<button class="btn sm alt" data-a="texit">الخروج من وضع المعلمة</button></div>`;
+}
+const AVS=["🦋","🌸","🐱","🦄","🌈","🐰","🍓","🐥"],AVBG=["#CDE7FF","#FFD6E8","#FFE9B8","#E4D4FF","#D5F5E3","#FFE0CC","#FFD0D0","#FFF3B0"];
+const FAVS=[["وردي","#FF7EB6"],["برتقالي","#FFA94D"],["أصفر","#FFD93D"],["أخضر","#5FD3A5"],["أزرق","#6CB4FF"],["بنفسجي","#B58CFF"]];
+function applyFav(i){const de=document.documentElement;if(de&&de.style)de.style.setProperty("--fav",(FAVS[i||0]||FAVS[0])[1]);}
+function rWelcome(app){
+  if(!V.draft)V.draft={name:S.name||"",cls:"",av:S.av||0,fav:S.fav||0};
+  const d=V.draft,first=!S.name;
+  app.innerHTML=`<div class="wel">
+  <header class="wbanner">
+    <span class="deco" style="top:12px;inset-inline-start:16px">⭐</span><span class="deco" style="top:20px;inset-inline-end:18px;animation-delay:.6s">🎈</span>
+    <span class="deco" style="bottom:12px;inset-inline-start:30px;animation-delay:1.1s">🌈</span><span class="deco" style="bottom:16px;inset-inline-end:34px;animation-delay:1.7s">🦋</span>
+    <h1>أهلاً بكِ في رحلة إلى دروس التربية الفنية، من الرسم إلى النسيج</h1><p>التربية الفنية، الصف الثالث الابتدائي</p><span class="school">🏫 ابتدائية عفراء للطفولة المبكرة</span><br><span class="school">👩‍🏫 المعلمة: فاطمه الشهراني</span>
+  </header>
+  <section class="card wform"><h2 style="font-size:26px;text-align:center">${first?"لنتعرّف عليكِ":"بياناتي"}</h2>
+   <div class="lb">✏️ اسمي</div><input id="wname" type="text" data-a="wname" maxlength="40" value="${esc(d.name)}" placeholder="اكتبي اسمك الأول" autocomplete="off" aria-label="اسمك">
+   <div class="lb">📚 صفي</div><span class="chipx">الثالث الابتدائي</span>
+   <div class="lb">🌟 اختاري شخصيتك</div><div class="avs" role="group" aria-label="الشخصية">${AVS.map((a,i)=>`<button class="avb" style="--avbg:${AVBG[i]}" data-a="wav" data-i="${i}" aria-pressed="${d.av===i}" aria-label="شخصية ${i+1}">${a}</button>`).join("")}</div>
+   <div class="lb">🎨 لوني المفضل</div><div class="favs" role="group" aria-label="اللون المفضل">${FAVS.map((f,i)=>`<button class="fvb" style="background:${f[1]}" data-a="wfav" data-i="${i}" aria-pressed="${d.fav===i}" aria-label="${f[0]}">${d.fav===i?"✓":""}</button>`).join("")}</div>
+   <button class="btn go" data-a="wsave">${first?"ابدئي رحلتي 🚀":"حفظ بياناتي ✓"}</button>
+   ${first?"":`<p style="text-align:center;margin:14px 0 0"><button class="btn sm alt" data-a="home">رجوع</button></p>`}
+   <p class="muted" style="font-size:14px;text-align:center;margin:14px 0 0">بياناتك تبقى على جهازك، ولا تصل لمعلمتك إلا إذا أرسلتِ لها رمز التقرير.</p>
+  </section>
+  ${first?`<p style="text-align:center;margin-top:16px"><button class="btn sm alt" data-a="tmode">أنا معلمة</button></p>`:""}
+  </div>`;
+}
+ROSTER=loadRoster();
+if(TLOCAL)$("#n-teacher").hidden=false;
+
+go({name:S.name?"home":"welcome"});
+initCloud();
+</script>
+</body>
+</html>
